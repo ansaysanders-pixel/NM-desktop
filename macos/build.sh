@@ -23,7 +23,8 @@ cp "$ROOT/core-net/target/release/agent" "$ROOT/release/nm-agent-macos" 2>/dev/n
 cp "$ROOT/core-net/target/release/session" "$ROOT/release/nm-session-macos" 2>/dev/null || true
 
 cd "$MACOS_DIR"
-swift build -c release
+# Build a universal binary (Apple Silicon + Intel) from either host architecture.
+swift build -c release --arch arm64 --arch x86_64
 
 APP="$ROOT/release/Nemo desktop.app"
 rm -rf "$APP"

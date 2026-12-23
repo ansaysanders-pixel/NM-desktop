@@ -90,7 +90,7 @@ jobs:
           path: release/NM-Desktop-Android-arm64-release.apk
 
   macos:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     env:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
