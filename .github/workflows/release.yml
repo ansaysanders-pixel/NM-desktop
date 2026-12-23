@@ -90,7 +90,7 @@ jobs:
           path: release/NM-Desktop-Android-arm64-release.apk
 
   macos:
-    runs-on: macos-latest
+    runs-on: macos-14
     env:
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
@@ -141,40 +141,54 @@ jobs:
           path: release/Nemo desktop-1.1.2.dmg
 
   release:
-    needs: [windows, android, macos]
+    needs: [windows, android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: dist
           merge-multiple: true
-      - name: List release files
+      - name: List core release files
         run: ls -lh dist
-      - name: Publish GitHub Release
+      - name: Publish GitHub Release (Windows + Android)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
           name: NM Desktop 最新版（Windows / Android / macOS）
           make_latest: true
           body: |
-            ## NM Desktop 最新版
+            ## NM Desktop 最新版（0.2.2 / 1.1.2）
 
-            **核心优势**：恒定 60–120 fps 画面与 DXGI→GDI 自愈 · 端到端加密 SPAKE2 + Argon2id · 「允许对方操作本机」一次开启持续生效 · 统一 Liquid Glass 界面 · Windows / Android / iOS / macOS 一套核心互通 · 批量加密文件传输、双向剪贴板、远程终端、端口转发/SOCKS5、多显示器、远端音频、TOTP/WoL、MCP 网关。
+            **核心优势**：恒定 60–120 fps 画面与 DXGI→GDI 自愈 · 端到端加密 SPAKE2 + Argon2id · 「允许对方操作本机」一次开启持续生效 · **历史连接主机在线状态（亮绿色突出显示）** · 统一 Liquid Glass 界面 · Windows / Android / iOS / macOS 一套核心互通 · 批量加密文件传输、双向剪贴板、远程终端、端口转发/SOCKS5、多显示器、远端音频、TOTP/WoL、MCP 网关。
 
             ### 安装包
             - **Windows**：`NM-Desktop.exe`（单文件绿色版，Windows 10/11）、`nm-agent.exe`（无桌面守护端）、`nm-relay.exe`（自建加密盲中继）
             - **Android**：`NM-Desktop-Android-arm64-release.apk`（arm64-v8a，Android 8.0+）
-            - **macOS**：`Nemo desktop-1.1.2.dmg`（通用二进制 arm64 + x86_64，macOS 13+）
+            - **macOS**：`Nemo desktop-1.1.2.dmg`（通用二进制 arm64 + x86_64，macOS 13+；macOS 构建完成后自动追加到本 Release）
 
             ### 快速上手
             1. 被控端点「允许连接本机」，把连接凭据与验证码发给对方；需要对方操作本机时打开「允许对方操作本机」（持续有效，不必每次重点）。
-            2. 主控端粘贴凭据与验证码，选择「连接 / 发起远控」「观看模式」或「测试延迟」；也支持 10 位设备 ID 直连。
+            2. 主控端粘贴凭据与验证码，选择「连接 / 发起远控」「观看模式」或「测试延迟」；也支持 10 位设备 ID 直连。最近连接列表会自动以亮绿色徽章标出当前在线的伙伴主机。
             3. macOS 首次需授予「屏幕录制」，开启远控授权后授予「输入监控」；Android 需授权屏幕录制与「NM Desktop 远程控制」无障碍服务。
 
-            详细教程见仓库首页 README。
+            详细教程与授权条款见仓库首页 README 与 LICENSE。
           files: |
             dist/NM-Desktop.exe
             dist/nm-agent.exe
             dist/nm-relay.exe
             dist/NM-Desktop-Android-arm64-release.apk
+
+  release-macos:
+    needs: [macos, release]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-dmg
+          path: macos-dist
+      - name: Attach macOS DMG to latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: macos-dist/Nemo desktop-1.1.2.dmg
             dist/Nemo desktop-1.1.2.dmg
