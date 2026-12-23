@@ -16,6 +16,7 @@ let package = Package(
             exclude: [
                 "Info.plist",
                 "NemoDesktopMac.entitlements",
+                "Shared/DeviceModel.swift",
                 "Vendor/NMCore/include/module.modulemap",
                 "Vendor/NMCore/lib/libNMCore.a",
             ],
