@@ -23,9 +23,6 @@ let package = Package(
             sources: ["Mac", "Shared"],
             resources: [.copy("Resources")],
             cSettings: [.headerSearchPath("Vendor/NMCore/include")],
-            swiftSettings: [
-                .unsafeFlags(["-I", "NemoDesktopMac/Vendor/NMCore/include"])
-            ],
             linkerSettings: [
                 .unsafeFlags(["-L", "NemoDesktopMac/Vendor/NMCore/lib"]),
                 .linkedLibrary("NMCore"),
