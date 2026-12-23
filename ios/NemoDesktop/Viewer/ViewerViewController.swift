@@ -915,8 +915,7 @@ final class ViewerViewController: UIViewController, UITextFieldDelegate {
                     starved = 0
                 }
                 let suffix = recovering ? s.viewerResyncing : ""
-                setStatus(s.viewerStatusFormat(prefix: titlePrefix, width: videoWidth, height: videoHeight, fps: fps,
-                                               path: path, suffix: suffix))
+                setStatus(s.viewerStatusFormat(titlePrefix, videoWidth, videoHeight, fps, path, suffix))
                 fed = 0
                 shown = 0
                 last = now

@@ -6,9 +6,9 @@ import SwiftUI
 /// Authorization is a persistent user preference: once "允许对方操作本机" is
 /// enabled, every subsequent viewer session inherits it automatically.
 final class NetworkModel: ObservableObject {
-    static let shared = NetworkModel()
+    @MainActor static let shared = NetworkModel()
 
-    let prefs = Preferences.shared
+    var prefs = Preferences.shared
     let capture = CaptureEngine()
     private var viewer: ViewerEngine?
 
@@ -266,6 +266,7 @@ final class NetworkModel: ObservableObject {
         }
         created.onDisconnect = { [weak self] in
             Task { @MainActor in
+                guard let self else { return }
                 self.viewerActive = false
                 self.openedView = nil
                 self.clientStatus = "远端会话已结束"
@@ -282,12 +283,14 @@ final class NetworkModel: ObservableObject {
             do {
                 let result = try NativeCore.ping(ticket: ticket, code: code, longCode: useLongCode)
                 Task { @MainActor in
+                    guard let self else { return }
                     self.clientBusy = false
                     self.clientStatus = "连接验证通过 · 往返延迟 " + result
                     self.clientError = false
                 }
             } catch {
                 Task { @MainActor in
+                    guard let self else { return }
                     self.clientBusy = false
                     self.clientStatus = String(describing: error)
                     self.clientError = true
@@ -307,11 +310,13 @@ final class NetworkModel: ObservableObject {
                     ticket: ticket, code: code, longCode: useLongCode,
                     fd: handle.fileDescriptor, fileName: url.lastPathComponent, fileSize: size.int64Value)
                 Task { @MainActor in
+                    guard let self else { return }
                     self.clientBusy = false
                     self.clientStatus = "文件传输完成：" + result
                 }
             } catch {
                 Task { @MainActor in
+                    guard let self else { return }
                     self.clientBusy = false
                     self.clientStatus = String(describing: error)
                     self.clientError = true

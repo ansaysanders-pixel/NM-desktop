@@ -13,10 +13,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-/// Checks presence of recently connected partners. `tickets` holds one endpoint
-/// ticket per line; returns `ok:1|0|...` in the same order.
-char *NM_CORE_RETURNS_NONNULL nm_core_probe_tickets(const char *NM_CORE_NONNULL tickets);
-
 #if defined(__cplusplus)
 #define NM_CORE_NULLABLE
 #define NM_CORE_NONNULL

@@ -100,7 +100,7 @@ struct LocalHostCard: View {
         GlassCard {
             VStack(alignment: .leading, spacing: 3) {
                 Text(s.hostTitle).art(19, weight: .bold)
-                Text(s.hostSubtitle(name: deviceName)).art(12, color: Theme.muted)
+                Text(s.hostSubtitle(deviceName)).art(12, color: Theme.muted)
             }
 
             GlassWell {

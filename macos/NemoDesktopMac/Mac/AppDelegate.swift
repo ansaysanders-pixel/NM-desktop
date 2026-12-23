@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItem = item
     }
 
-    @objc private func toggleHost() {
+    @MainActor @objc private func toggleHost() {
         let model = NetworkModel.shared
         if model.hostRunning {
             model.stopHost()
@@ -60,7 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
     }
 
-    @objc private func quit() {
+    @MainActor @objc private func quit() {
         NetworkModel.shared.stopHost()
         NetworkModel.shared.closeView()
         NSApp.terminate(nil)

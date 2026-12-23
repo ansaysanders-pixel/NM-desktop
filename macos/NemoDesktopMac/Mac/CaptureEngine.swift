@@ -18,11 +18,11 @@ final class CaptureEngine: NSObject, SCStreamOutput {
     }
 
     static func inputMonitoringAuthorized() -> Bool {
-        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt: false] as CFDictionary)
+        AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: false] as CFDictionary)
     }
 
     static func requestInputMonitoringAccess() {
-        _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt: true] as CFDictionary)
+        _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
     }
 
     struct Display: Identifiable {
@@ -69,8 +69,8 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         let display = content.displays[displayIndex]
         let filter = SCContentFilter(display: display, excludingApplications: [], exceptingWindows: [])
         let scale = 2.0
-        let rawWidth = Int((display.width * scale).rounded())
-        let rawHeight = Int((display.height * scale).rounded())
+        let rawWidth = Int((Double(display.width) * scale).rounded())
+        let rawHeight = Int((Double(display.height) * scale).rounded())
         // VideoToolbox H.264 requires even dimensions and caps at 1920x1088 for real-time flow.
         let factor = min(1.0, 1920.0 / Double(rawWidth), 1088.0 / Double(rawHeight))
         let targetWidth = Int((Double(rawWidth) * factor).rounded()) & ~1
@@ -81,12 +81,10 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         config.minimumFrameInterval = CMTime(value: 1, timescale: 60)
         config.pixelFormat = kCVPixelFormatType_32BGRA
         config.showsCursor = true
-        config.capturesCursor = true
-        config.sampleBufferType = .video
         config.queueDepth = 4
 
         let newStream = SCStream(filter: filter, configuration: config, delegate: nil)
-        try newStream.addStreamOutput(self, type: .video, sampleHandlerQueue: encoderQueue)
+        try await newStream.addStreamOutput(self, type: .screen, sampleHandlerQueue: encoderQueue)
         try await newStream.startCapture()
 
         let newEncoder = try H264Encoder(width: targetWidth, height: targetHeight, fps: 60,
@@ -104,12 +102,12 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         activeFilter = filter
         width = targetWidth
         height = targetHeight
-        displayIndex = displayIndex
+        self.displayIndex = displayIndex
         inputRunning = true
         lock.unlock()
 
-        previous?.stopCapture()
-        guard NativeCore.beginCapture(targetWidth, targetHeight) else {
+        try? await previous?.stopCapture()
+        guard NativeCore.beginCapture(width: targetWidth, height: targetHeight) else {
             stop()
             throw CoreError.failed("核心未能注册采集画面尺寸。")
         }
@@ -135,7 +133,7 @@ final class CaptureEngine: NSObject, SCStreamOutput {
 
     func stream(_ stream: SCStream, didOutputSampleBuffer sampleBuffer: CMSampleBuffer,
                 of type: SCStreamOutputType) {
-        guard type == .video, let pixel = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
+        guard type == .screen, let pixel = CMSampleBufferGetImageBuffer(sampleBuffer) else { return }
         let pts = CMSampleBufferGetPresentationTimeStamp(sampleBuffer)
         let forceKey = NativeCore.takeKeyframeRequest()
         lock.lock()
@@ -259,8 +257,8 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         if extended {
             switch scan {
         case 0x1c: return (0x4c, nil)
-        case 0x1d: return (0x3e, .maskRightControl)
-        case 0x38: return (0x3d, .maskRightAlternate)
+        case 0x1d: return (0x3e, .maskControl)
+        case 0x38: return (0x3d, .maskAlternate)
         case 0x47: return (0x73, nil)
         case 0x48: return (0x7e, nil)
         case 0x49: return (0x74, nil)
@@ -304,7 +302,7 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         case 0x1a: return (0x21, nil)
         case 0x1b: return (0x1e, nil)
         case 0x1c: return (0x24, nil)
-        case 0x1d: return (0x3b, .maskLeftControl)
+        case 0x1d: return (0x3b, .maskControl)
         case 0x1e: return (0x00, nil)
         case 0x1f: return (0x01, nil)
         case 0x20: return (0x02, nil)
@@ -317,7 +315,7 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         case 0x27: return (0x29, nil)
         case 0x28: return (0x27, nil)
         case 0x29: return (0x32, nil)
-        case 0x2a: return (0x38, .maskLeftShift)
+        case 0x2a: return (0x38, .maskShift)
         case 0x2b: return (0x2a, nil)
         case 0x2c: return (0x06, nil)
         case 0x2d: return (0x07, nil)
@@ -329,15 +327,15 @@ final class CaptureEngine: NSObject, SCStreamOutput {
         case 0x33: return (0x2b, nil)
         case 0x34: return (0x2f, nil)
         case 0x35: return (0x2c, nil)
-        case 0x36: return (0x3c, .maskRightShift)
+        case 0x36: return (0x3c, .maskShift)
         case 0x37: return (0x43, nil)
-        case 0x38: return (0x3a, .maskLeftAlternate)
+        case 0x38: return (0x3a, .maskAlternate)
         case 0x39: return (0x31, nil)
-        case 0x3a: return (0x39, .maskLeftAlternate)
-        case 0x3b: return (0x7a, .maskLeftShift)
-        case 0x3c: return (0x78, .maskLeftShift)
-        case 0x3d: return (0x63, .maskLeftAlternate)
-        case 0x3e: return (0x76, .maskRightControl)
+        case 0x3a: return (0x39, .maskAlternate)
+        case 0x3b: return (0x7a, .maskShift)
+        case 0x3c: return (0x78, .maskShift)
+        case 0x3d: return (0x63, .maskAlternate)
+        case 0x3e: return (0x76, .maskControl)
         case 0x3f: return (0x60, nil)
         case 0x40: return (0x61, nil)
         case 0x41: return (0x62, nil)

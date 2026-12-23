@@ -25,7 +25,7 @@ final class VideoDisplayView: NSView {
         autoresizingMask = [.width, .height]
         let center = NotificationCenter.default
         observers.append(center.addObserver(
-            forName: .AVSampleBufferDisplayLayerRequiresFlushToResumeDecodingChanged, object: videoLayer, queue: nil
+            forName: .AVSampleBufferDisplayLayerRequiresFlushToResumeDecodingDidChange, object: videoLayer, queue: nil
         ) { [weak self] _ in self?.flush(needsKeyframe: true) })
         observers.append(center.addObserver(
             forName: .AVSampleBufferDisplayLayerFailedToDecode, object: videoLayer, queue: nil
@@ -90,14 +90,14 @@ final class VideoDisplayView: NSView {
         }
         defer { copies.forEach { $0.deallocate() } }
         var sizes = copies.map(\.count)
-        var pointers = copies.map { UnsafePointer($0.baseAddress) }
+        var pointers = copies.map { UnsafePointer($0.baseAddress!) }
         var description: CMVideoFormatDescription?
         let status = CMVideoFormatDescriptionCreateFromH264ParameterSets(
             allocator: kCFAllocatorDefault,
             parameterSetCount: copies.count,
-            parameterSetSizes: &sizes,
             parameterSetPointers: &pointers,
-            naluLengthBytes: 4,
+            parameterSetSizes: &sizes,
+            nalUnitHeaderLength: 4,
             formatDescriptionOut: &description)
         return status == noErr ? description : nil
     }

@@ -1,4 +1,22 @@
+import CoreText
 import SwiftUI
+
+extension Font {
+    /// The bundled art typeface (雅痞-简, PostScript name `YuppySC-Regular`).
+    static func art(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+        let base = CTFontCreateWithName("YuppySC-Regular" as CFString, size, nil)
+        let wantsBold: Bool
+        switch weight {
+        case .medium, .semibold, .bold, .heavy, .black: wantsBold = true
+        default: wantsBold = false
+        }
+        guard wantsBold else { return Font(base) }
+        if let emboldened = CTFontCreateCopyWithSymbolicTraits(base, size, nil, .traitBold, .traitBold) {
+            return Font(emboldened)
+        }
+        return Font(base)
+    }
+}
 
 /// The palette and the frosted white glass pieces every screen is built from, matching
 /// the Android app's look: translucent white surfaces over a pale blue canvas with
@@ -152,6 +170,7 @@ struct GlassWidePill: View {
     let text: String
     var height: CGFloat = 44
     var enabled = true
+    var expands = true
     var textColor = Theme.ink
     var action: () -> Void
 
@@ -222,10 +241,12 @@ struct GlassInputBox: View {
             field
                 .focused($focused)
                 .art(15, weight: .semibold)
+                #if os(iOS)
                 .textInputAutocapitalization(.never)
-                .autocorrectionDisabled(true)
                 .keyboardType(.asciiCapable)
                 .submitLabel(onDone == nil ? .done : .go)
+                #endif
+                .autocorrectionDisabled(true)
                 .onSubmit { onDone?() }
                 .padding(.horizontal, 15)
         }

@@ -30,7 +30,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           if gh api "repos/${{ github.repository }}/releases/tags/latest" \
-              --jq '.assets[].name' | grep -Fxq 'Nemo desktop-1.1.2-arm64.dmg'; then
+              --jq '.assets[].name' | grep -Eq 'Nemo[ .]desktop-1\.1\.2-arm64\.dmg'; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"

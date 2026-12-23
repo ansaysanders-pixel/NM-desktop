@@ -36,6 +36,7 @@ let package = Package(
                 .linkedFramework("Carbon"),
                 .linkedFramework("Security"),
                 .linkedFramework("CryptoKit"),
+                .linkedFramework("SystemConfiguration"),
             ]
         )
     ]

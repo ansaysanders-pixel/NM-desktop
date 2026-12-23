@@ -87,8 +87,10 @@ struct ContentView: View {
                     glassField(title: "临时验证码", value: showCode ? model.prefs.accessCode : "••••••••••",
                                action: { copy(model.prefs.accessCode) },
                                trailing: {
-                                   Button(showCode ? "隐藏" : "显示") { showCode.toggle() }
-                                   Button("刷新") { model.regenerateCode() }
+                                   AnyView(HStack(spacing: 6) {
+                                       Button(showCode ? "隐藏" : "显示") { showCode.toggle() }
+                                       Button("刷新") { model.regenerateCode() }
+                                   })
                                })
                 }
                 HStack(spacing: 10) {
@@ -409,7 +411,7 @@ struct MacVideoStage: NSViewRepresentable {
             default: return
             }
             engine?.key(virtualKey: UInt16(event.keyCode), down: down,
-                        modifiers: event.modifierFlags, chars: down ? event.characters : nil)
+                        modifiers: CGEventFlags(rawValue: UInt64(event.modifierFlags.rawValue)), chars: down ? event.characters : nil)
         }
     }
 }

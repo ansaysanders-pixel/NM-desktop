@@ -79,13 +79,13 @@ final class ViewerEngine {
         }
         let (scan, extended) = Self.scanCode(for: virtualKey)
         guard scan > 0 else { return }
-        if modifiers.contains(.maskLeftShift) || modifiers.contains(.maskRightShift) {
+        if modifiers.contains(.maskShift) {
             _ = NativeCore.key(scan: 0x2a, extended: false, down: down)
         }
-        if modifiers.contains(.maskLeftControl) || modifiers.contains(.maskRightControl) {
+        if modifiers.contains(.maskControl) {
             _ = NativeCore.key(scan: 0x1d, extended: false, down: down)
         }
-        if modifiers.contains(.maskLeftAlternate) || modifiers.contains(.maskRightAlternate) {
+        if modifiers.contains(.maskAlternate) {
             _ = NativeCore.key(scan: 0x38, extended: false, down: down)
         }
         if modifiers.contains(.maskCommand) {

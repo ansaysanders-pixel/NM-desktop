@@ -53,7 +53,7 @@ final class H264Encoder {
         session = created
 
         var accelerated: CFTypeRef?
-        if VTCompressionSessionCopyProperty(created, key: kVTCompressionPropertyKey_UsingHardwareAcceleratedVideoEncoder,
+        if VTSessionCopyProperty(created, key: kVTCompressionPropertyKey_UsingHardwareAcceleratedVideoEncoder,
                                             allocator: nil, valueOut: &accelerated) == noErr {
             hardware = (accelerated as? Bool) ?? true
         }
@@ -65,10 +65,10 @@ final class H264Encoder {
 
     private static func configure(_ session: VTCompressionSession, fps: Int, bitrate: Int) throws {
         func set(_ key: CFString, _ value: CFTypeRef) throws {
-            let status = VTCompressionSessionSetProperty(session, key: key, value: value)
+            let status = VTSessionSetProperty(session, key: key, value: value)
             guard status == noErr else { throw EncoderError.configure(status) }
         }
-        try set(kVTCompressionPropertyKey_ProfileLevel, kVTProfileLevelH264_BaselineAutoLevel)
+        try set(kVTCompressionPropertyKey_ProfileLevel, kVTProfileLevel_H264_Baseline_AutoLevel)
         try set(kVTCompressionPropertyKey_RealTime, kCFBooleanTrue)
         try set(kVTCompressionPropertyKey_AllowFrameReordering, kCFBooleanFalse)
         try set(kVTCompressionPropertyKey_AverageBitRate, bitrate as CFNumber)
@@ -100,15 +100,15 @@ final class H264Encoder {
     /// Changes the target bit rate; it takes effect on the next frames.
     func setBitrate(_ bitrate: Int) {
         guard let session else { return }
-        VTCompressionSessionSetProperty(session, key: kVTCompressionPropertyKey_BitRate, value: bitrate as CFNumber)
-        VTCompressionSessionSetProperty(session, key: kVTCompressionPropertyKey_DataRateLimits, value: [bitrate / 8, 1] as CFArray)
+        VTSessionSetProperty(session, key: kVTCompressionPropertyKey_AverageBitRate, value: bitrate as CFNumber)
+        VTSessionSetProperty(session, key: kVTCompressionPropertyKey_DataRateLimits, value: [bitrate / 8, 1] as CFArray)
     }
 
     /// Emits whatever is still buffered and releases the encoder.
     func finish() {
         guard let session else { return }
         self.session = nil
-        VTCompressionSessionCompleteFrames(session, untilTimestamp: .invalid)
+        VTCompressionSessionCompleteFrames(session, untilPresentationTimeStamp: .invalid)
         VTCompressionSessionInvalidate(session)
     }
 
@@ -140,7 +140,7 @@ final class H264Encoder {
             var headerLength: Int32 = 0
             let status = CMVideoFormatDescriptionGetH264ParameterSetAtIndex(
                 format, parameterSetIndex: index, parameterSetPointerOut: &pointer, parameterSetSizeOut: &size,
-                parameterSetCountOut: &count, nalUnitHeaderLengthOut: &headerLength, errorOut: nil)
+                parameterSetCountOut: &count, nalUnitHeaderLengthOut: &headerLength)
             guard status == noErr, let pointer else { break }
             sets.append(Data(bytes: pointer, count: size))
             index += 1

@@ -132,7 +132,7 @@ struct Strings {
     var recentNoNumber: String { tr("recent.noNumber") }
 
     /// "设备 %@…"
-    var recentDeviceFallback: (peer: String) -> String {
+    var recentDeviceFallback: (_ peer: String) -> String {
         { peer in String(format: self.tr("recent.deviceFallback"), peer) }
     }
 
@@ -152,7 +152,7 @@ struct Strings {
     var hostTitle: String { tr("host.title") }
 
     /// "%@ · 开放后允许 Windows、Android 或 iOS 伙伴安全接入。"
-    var hostSubtitle: (name: String) -> String {
+    var hostSubtitle: (_ name: String) -> String {
         { name in String(format: self.tr("host.subtitle"), name) }
     }
 
@@ -223,7 +223,7 @@ struct Strings {
     var broadcastWaiting: String { tr("broadcast.waiting") }
 
     /// "本机已开放 · %@ · %ld fps (%@)"
-    var broadcastActive: (size: String, fps: Int, codec: String) -> String {
+    var broadcastActive: (_ size: String, _ fps: Int, _ codec: String) -> String {
         { size, fps, codec in String(format: self.tr("broadcast.active"), size, fps, codec) }
     }
 
@@ -234,12 +234,12 @@ struct Strings {
     var broadcastSwEncoder: String { tr("broadcast.swEncoder") }
 
     /// "远端已连接 · %@ · %.1f fps · %ld kbps"
-    var broadcastViewerConnected: (size: String, fps: Double, bitrate: Int) -> String {
+    var broadcastViewerConnected: (_ size: String, _ fps: Double, _ bitrate: Int) -> String {
         { size, fps, bitrate in String(format: self.tr("broadcast.viewerConnected"), size, fps, bitrate) }
     }
 
     /// "等待连接 · %@"
-    var broadcastWaitingViewer: (size: String) -> String {
+    var broadcastWaitingViewer: (_ size: String) -> String {
         { size in String(format: self.tr("broadcast.waitingViewer"), size) }
     }
 
@@ -466,7 +466,7 @@ struct Strings {
     var hostViewerConnected: String { tr("host.viewerConnected") }
 
     /// "已收到文件：%@"
-    var hostFileReceived: (note: String) -> String {
+    var hostFileReceived: (_ note: String) -> String {
         { note in String(format: self.tr("host.fileReceived"), note) }
     }
 
@@ -534,12 +534,12 @@ struct Strings {
     var clientConnecting: String { tr("client.connecting") }
 
     /// "连接验证通过 · 往返延迟 %@"
-    var clientPingOk: (latency: String) -> String {
+    var clientPingOk: (_ latency: String) -> String {
         { latency in String(format: self.tr("client.pingOk"), latency) }
     }
 
     /// "文件「%@」已发送，对方已校验保存。"
-    var clientFileSent: (name: String) -> String {
+    var clientFileSent: (_ name: String) -> String {
         { name in String(format: self.tr("client.fileSent"), name) }
     }
 
@@ -577,7 +577,7 @@ struct Strings {
     var filesDownloadsLabel: String { tr("files.downloadsLabel") }
 
     /// "自定义目录：%@"
-    var filesCustomPrefix: (name: String) -> String {
+    var filesCustomPrefix: (_ name: String) -> String {
         { name in String(format: self.tr("files.customPrefix"), name) }
     }
 
@@ -585,27 +585,27 @@ struct Strings {
     var filesCustomFallback: String { tr("files.customFallback") }
 
     /// "%@（已保存至选定目录）"
-    var filesSavedToCustom: (name: String) -> String {
+    var filesSavedToCustom: (_ name: String) -> String {
         { name in String(format: self.tr("files.savedToCustom"), name) }
     }
 
     /// "%@（已保存至下载/NMDesktop）"
-    var filesSavedToDownloads: (name: String) -> String {
+    var filesSavedToDownloads: (_ name: String) -> String {
         { name in String(format: self.tr("files.savedToDownloads"), name) }
     }
 
     /// "%@（已保存至应用下载目录）"
-    var filesSavedToApp: (name: String) -> String {
+    var filesSavedToApp: (_ name: String) -> String {
         { name in String(format: self.tr("files.savedToApp"), name) }
     }
 
     /// "%@正在同步画面…"
-    var viewerSyncing: (prefix: String) -> String {
+    var viewerSyncing: (_ prefix: String) -> String {
         { prefix in String(format: self.tr("viewer.syncing"), prefix) }
     }
 
     /// "%@连接中断，正在重连（%ld/3）…"
-    var viewerReconnecting: (prefix: String, attempt: Int) -> String {
+    var viewerReconnecting: (_ prefix: String, _ attempt: Int) -> String {
         { prefix, attempt in String(format: self.tr("viewer.reconnecting"), prefix, attempt) }
     }
 
@@ -613,7 +613,7 @@ struct Strings {
     var viewerReconnectFailed: String { tr("viewer.reconnectFailed") }
 
     /// "%@远程会话已断开"
-    var viewerDisconnected: (prefix: String) -> String {
+    var viewerDisconnected: (_ prefix: String) -> String {
         { prefix in String(format: self.tr("viewer.disconnected"), prefix) }
     }
 
@@ -624,7 +624,7 @@ struct Strings {
     var viewerResyncing: String { tr("viewer.resyncing") }
 
     /// "%@%ld×%ld · %.1f fps · %@%@"
-    var viewerStatusFormat: (prefix: String, width: Int, height: Int, fps: Double, path: String, suffix: String) -> String {
+    var viewerStatusFormat: (_ prefix: String, _ width: Int, _ height: Int, _ fps: Double, _ path: String, _ suffix: String) -> String {
         { prefix, width, height, fps, path, suffix in String(format: self.tr("viewer.statusFormat"), prefix, width, height, fps, path, suffix) }
     }
 
@@ -635,7 +635,7 @@ struct Strings {
     var viewerFill: String { tr("viewer.fill") }
 
     /// "%.1f× 复位"
-    var viewerZoomReset: (scale: Double) -> String {
+    var viewerZoomReset: (_ scale: Double) -> String {
         { scale in String(format: self.tr("viewer.zoomReset"), scale) }
     }
 

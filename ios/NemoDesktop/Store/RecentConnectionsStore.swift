@@ -48,7 +48,7 @@ final class RecentConnectionsStore: ObservableObject {
     private var list: [RecentEntry] = []
     private static let keyAccount = "nm-desktop-partner-long-v1"
     private static let filename = "recent-connections-v1.txt"
-    private static let timeFormatter: DateFormatter = {
+    static let timeFormatter: DateFormatter = {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "MM-dd HH:mm"

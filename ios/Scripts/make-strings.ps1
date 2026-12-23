@@ -174,7 +174,7 @@ function Write-Swift([string]$Path, $Rows) {
             [void]$builder.AppendLine("    var $($row.Property): String { tr($(Swift-String $row.Key)) }")
         } else {
             $names = @($row.Args.Split(' ', [StringSplitOptions]::RemoveEmptyEntries) | ForEach-Object { ($_ -split ':')[0] })
-            $params = for ($i = 0; $i -lt $names.Length; $i++) { "$($names[$i]): $($row.Types[$i])" }
+            $params = for ($i = 0; $i -lt $names.Length; $i++) { "_ $($names[$i]): $($row.Types[$i])" }
             [void]$builder.AppendLine("    var $($row.Property): ($($params -join ', ')) -> String {")
             [void]$builder.AppendLine("        { $($names -join ', ') in String(format: self.tr($(Swift-String $row.Key)), $($names -join ', ')) }")
             [void]$builder.AppendLine('    }')

@@ -63,7 +63,7 @@ enum HostMessage: Equatable {
         case .viewerConnected: return s.hostViewerConnected
         case let .broadcastWaiting(size): return s.broadcastWaitingViewer(size)
         case let .broadcastViewer(size, fps, bitrate): return s.broadcastViewerConnected(size, fps, bitrate)
-        case let .fileReceived(name, saved): return s.hostFileReceived(note: saved.note(name, s))
+        case let .fileReceived(name, saved): return s.hostFileReceived(saved.note(name, s))
         case .fileFailed: return s.hostFileFailed
         case .sharedStopped: return s.hostSharedStopped
         case .updatingLong: return s.hostUpdatingLong
@@ -147,8 +147,8 @@ enum ClientMessage: Equatable {
         case .sending: return s.clientSending
         case .openingWatch: return s.clientOpeningWatch
         case .connecting: return s.clientConnecting
-        case let .pingOk(latency): return s.clientPingOk(latency: latency)
-        case let .fileSent(name): return s.clientFileSent(name: name)
+        case let .pingOk(latency): return s.clientPingOk(latency)
+        case let .fileSent(name): return s.clientFileSent(name)
         case .watching: return s.clientWatching
         case .controlOpen: return s.clientControlOpen
         case .sessionEnded: return s.clientSessionEnded
