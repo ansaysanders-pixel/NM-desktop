@@ -5,15 +5,28 @@ name: Build macOS DMG (Apple Silicon arm64)
 # Run workflow.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: 'macOS runner label (arm64: macos-latest / macos-15 / macos-14; Intel cross-compile: macos-15-intel / macos-13)'
+        required: false
+        default: macos-latest
+        type: choice
+        options:
+          - macos-latest
+          - macos-15
+          - macos-14
+          - macos-15-intel
+          - macos-13
 
 permissions:
   contents: write
 
 jobs:
   dmg:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-latest' }}
     env:
       NM_SWIFT_ARCHES: arm64
+      NM_MACOS_CORE_TARGETS: aarch64-apple-darwin
       NM_DMG_NAME: Nemo desktop-1.1.2-arm64.dmg
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}

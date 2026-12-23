@@ -131,6 +131,7 @@ jobs:
     runs-on: macos-latest
     env:
       NM_SWIFT_ARCHES: arm64
+      NM_MACOS_CORE_TARGETS: aarch64-apple-darwin
       NM_DMG_NAME: Nemo desktop-1.1.2-arm64.dmg
     steps:
       - uses: actions/checkout@v4

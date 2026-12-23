@@ -22,16 +22,20 @@ done
 
 if [ "$(uname -s)" = "Darwin" ]; then
     echo "==> native macOS core build"
-    for target in aarch64-apple-darwin x86_64-apple-darwin; do
+    TARGETS=${NM_MACOS_CORE_TARGETS:-"aarch64-apple-darwin x86_64-apple-darwin"}
+    TARGET_LIBS=()
+    for target in $TARGETS; do
         rustup target add "$target" >/dev/null
         (cd "$CRATE" && cargo rustc --release --lib --crate-type staticlib --target "$target")
+        TARGET_LIBS+=("$CRATE/target/$target/release/libnm_core_net_probe.a")
     done
     [ "$CHECK" = 1 ] && exit 0
     mkdir -p "$(dirname "$OUT")"
-    lipo -create \
-        "$CRATE/target/aarch64-apple-darwin/release/libnm_core_net_probe.a" \
-        "$CRATE/target/x86_64-apple-darwin/release/libnm_core_net_probe.a" \
-        -output "$OUT"
+    if [ "${#TARGET_LIBS[@]}" -eq 1 ]; then
+        cp "${TARGET_LIBS[0]}" "$OUT"
+    else
+        lipo -create "${TARGET_LIBS[@]}" -output "$OUT"
+    fi
     echo "Created $OUT"
     exit 0
 fi
