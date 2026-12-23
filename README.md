@@ -29,7 +29,7 @@
 |---|---|---|
 | Windows | `NM-Desktop.exe`（单文件，内嵌 Rust 核心与字体） | Windows 10/11，.NET Framework 4.x |
 | Android | `NM-Desktop-Android-arm64-release.apk`（V2/V3 签名） | Android 8.0 / API 26，arm64-v8a |
-| macOS | `Nemo desktop-1.1.2-arm64.dmg`（Apple Silicon arm64 原生版）与 `Nemo desktop-1.1.2.dmg`（通用二进制 arm64 + x86_64） | macOS 13.0+ |
+| macOS | `Nemo.desktop-1.1.2-arm64.dmg`（Apple Silicon arm64 原生版，ad-hoc 签名） | macOS 13.0+ |
 | 服务器 / 脚本 | `nm-agent.exe`、`nm-relay.exe` | Win / macOS / Linux |
 
 ### 三步开始使用

@@ -111,7 +111,7 @@ jobs:
             ### 安装包
             - **Windows**：`NM-Desktop.exe`（单文件绿色版，Windows 10/11）、`nm-agent.exe`（无桌面守护端）、`nm-relay.exe`（自建加密盲中继）
             - **Android**：`NM-Desktop-Android-arm64-release.apk`（arm64-v8a，Android 8.0+）
-            - **macOS**：`Nemo desktop-1.1.2-arm64.dmg`（Apple Silicon arm64 原生版，macOS 13+；macOS 构建完成后自动追加到本 Release）
+            - **macOS**：`Nemo.desktop-1.1.2-arm64.dmg`（Apple Silicon arm64 原生版，macOS 13+，已追加到本 Release）
 
             ### 快速上手
             1. 被控端点「允许连接本机」，把连接凭据与验证码发给对方；需要对方操作本机时打开「允许对方操作本机」（持续有效，不必每次重点）。
