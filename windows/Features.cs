@@ -608,7 +608,7 @@ namespace NMDesktop
             if (String.IsNullOrEmpty(url))
             {
                 ShowInfoModal("版本与公告",
-                    "当前版本：NM Desktop 0.2.1\n\n未配置公告源。设置环境变量 NMDESK_ANNOUNCE_URL 后，可在此拉取官方公告与更新日志；签名热更新由 ota 模块校验 Ed25519 清单后应用。",
+                    "当前版本：NM Desktop 0.2.2\n\n未配置公告源。设置环境变量 NMDESK_ANNOUNCE_URL 后，可在此拉取官方公告与更新日志；签名热更新由 ota 模块校验 Ed25519 清单后应用。",
                     false);
                 return;
             }
@@ -617,7 +617,7 @@ namespace NMDesktop
                 using (var client = new System.Net.WebClient())
                 {
                     client.Encoding = System.Text.Encoding.UTF8;
-                    client.Headers.Add("User-Agent", "NMDesktop/0.2.1");
+                    client.Headers.Add("User-Agent", "NMDesktop/0.2.2");
                     string text = client.DownloadString(url);
                     ShowInfoModal("版本与公告", text.Length > 4000 ? text.Substring(0, 4000) : text, false);
                 }

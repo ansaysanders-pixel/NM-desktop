@@ -118,10 +118,10 @@ mod tests {
         let pub_hex = hex(key.verifying_key().as_bytes());
         let artifact = b"new-binary-content";
         let digest = Sha256::digest(artifact);
-        let sig = sign_manifest(&key, "0.2.1", &digest);
-        assert!(verify_manifest(&pub_hex, "0.2.1", &digest, &sig).is_ok());
+        let sig = sign_manifest(&key, "0.2.2", &digest);
+        assert!(verify_manifest(&pub_hex, "0.2.2", &digest, &sig).is_ok());
         assert!(verify_manifest(&pub_hex, "0.2.1", &digest, &sig).is_err());
-        assert!(verify_manifest(&pub_hex, "0.2.1", &Sha256::digest(b"other"), &sig).is_err());
+        assert!(verify_manifest(&pub_hex, "0.2.2", &Sha256::digest(b"other"), &sig).is_err());
         Ok(())
     }
 

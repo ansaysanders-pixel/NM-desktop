@@ -159,17 +159,35 @@ struct ContentView: View {
                 .lineLimit(3)
 
             Divider().background(Theme.outline)
-            Text("最近连接").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.ink)
+            HStack(spacing: 8) {
+                Text("最近连接").font(.system(size: 14, weight: .semibold)).foregroundStyle(Theme.ink)
+                let onlineCount = model.recent.filter { model.online[$0.peer] == true }.count
+                if onlineCount > 0 {
+                    Text("● \(onlineCount) 台在线")
+                        .font(.caption2.weight(.bold))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 8).padding(.vertical, 3)
+                        .background(Theme.emerald, in: Capsule())
+                }
+            }
             if model.recent.isEmpty {
                 Text("暂无连接记录").font(.footnote).foregroundStyle(Theme.subtle)
             } else {
                 List(model.recent.prefix(8)) { entry in
+                    let isOnline = model.online[entry.peer] == true
+                    let known = model.online[entry.peer] != nil
                     HStack {
                         VStack(alignment: .leading) {
                             Text(entry.name ?? (entry.number.map { RecentEntry.formattedDeviceId($0) } ?? "远端设备"))
                                 .font(.caption).foregroundStyle(Theme.ink)
                             Text(entry.formattedTime).font(.caption2).foregroundStyle(Theme.subtle)
                         }
+                        Text(isOnline ? "● 在线" : (known ? "○ 离线" : "○ 检测中"))
+                            .font(.caption2.weight(.bold))
+                            .foregroundStyle(isOnline ? .white : Theme.muted)
+                            .padding(.horizontal, 8).padding(.vertical, 3)
+                            .background(isOnline ? Theme.emerald : Theme.mint,
+                                        in: Capsule())
                         Spacer()
                         if let ticket = entry.ticket {
                             Button("重连") {

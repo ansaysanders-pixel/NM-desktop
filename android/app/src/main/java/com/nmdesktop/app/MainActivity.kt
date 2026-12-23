@@ -210,6 +210,8 @@ class MainActivity : ComponentActivity() {
             val authPrompt by Network.authPrompt.collectAsStateWithLifecycle()
             val accessibility by ControlService.connected.collectAsStateWithLifecycle()
             val recentEntries by RecentConnectionsStore.entries.collectAsStateWithLifecycle()
+            val onlineMap by PresenceMonitor.online.collectAsStateWithLifecycle()
+            LaunchedEffect(Unit) { PresenceMonitor.start(this) }
             val receiveConfig by FileTransferStore.config.collectAsStateWithLifecycle()
 
             val deviceNumber = remember { runCatching { DeviceNumber.read(applicationContext) }.getOrNull() }
@@ -380,6 +382,7 @@ class MainActivity : ComponentActivity() {
 
                                     RecentConnectionsCard(
                                         entries = recentEntries,
+                                        onlineMap = onlineMap,
                                         busy = net.busy || net.viewerOpen,
                                         onQuickReconnect = { entry ->
                                             partnerInput = entry.number?.let { Network.formatDeviceId(it) } ?: entry.ticket.orEmpty()
@@ -456,6 +459,7 @@ class MainActivity : ComponentActivity() {
                                 } else {
                                     RecentConnectionsCard(
                                         entries = recentEntries,
+                                        onlineMap = onlineMap,
                                         busy = net.busy || net.viewerOpen,
                                         onQuickReconnect = { entry ->
                                             partnerInput = entry.number?.let { Network.formatDeviceId(it) } ?: entry.ticket.orEmpty()
@@ -1337,13 +1341,27 @@ private fun LocalHostCard(
 @Composable
 private fun RecentConnectionsCard(
     entries: List<RecentEntry>,
+    onlineMap: Map<String, Boolean>,
     busy: Boolean,
     onQuickReconnect: (RecentEntry) -> Unit,
     onOpenMenu: (RecentEntry) -> Unit
 ) {
     GlassSurfaceCard {
         Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text("最近连接", style = MaterialTheme.typography.titleLarge, color = Ink)
+            val onlineCount = entries.count { onlineMap[it.peer] == true }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("最近连接", style = MaterialTheme.typography.titleLarge, color = Ink)
+                if (onlineCount > 0) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(Color(0xFF10B981))
+                            .padding(horizontal = 8.dp, vertical = 3.dp)
+                    ) {
+                        Text("● $onlineCount 台在线", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    }
+                }
+            }
             Text("点击重连即可快速接入，点按更多可发送文件或清除已保存的长期验证码。", style = MaterialTheme.typography.bodySmall, color = Muted)
         }
 
@@ -1373,7 +1391,17 @@ private fun RecentConnectionsCard(
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 entries.forEach { entry ->
-                    GlassWell(modifier = Modifier.fillMaxWidth()) {
+                    val isOnline = onlineMap[entry.peer] == true
+                    val known = onlineMap.containsKey(entry.peer)
+                    GlassWell(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .border(
+                                width = if (isOnline) 2.dp else 0.dp,
+                                color = if (isOnline) Color(0xFF10B981) else Color.Transparent,
+                                shape = RoundedCornerShape(18.dp)
+                            )
+                    ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             verticalAlignment = Alignment.CenterVertically,
@@ -1403,7 +1431,20 @@ private fun RecentConnectionsCard(
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(10.dp))
+                                        .background(if (isOnline) Color(0xFF10B981) else Color(0xFFE8EEF7))
+                                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                                ) {
+                                    Text(
+                                        if (isOnline) "● 在线" else if (known) "○ 离线" else "○ 检测中",
+                                        color = if (isOnline) Color.White else Muted,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 11.sp
+                                    )
+                                }
                                 GlassPill(text = "重连", enabled = !busy, onClick = { onQuickReconnect(entry) })
                                 GlassPill(text = "···", onClick = { onOpenMenu(entry) })
                             }

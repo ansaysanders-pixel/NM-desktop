@@ -12,7 +12,7 @@
 | 1 | **恒定 60–120 fps 的高质量远控画面** | 被控端桌面静止也按显示器刷新率持续送帧；DXGI 采集卡顿时看门狗自动重建管线并回退 GDI，连接不中断、画面不冻结；Windows 观看端优先 D3D11 硬件解码；七档画质拥塞时**只降码率、不破 60 fps 下限**。 |
 | 2 | **端到端加密 + 口令安全持久化** | SPAKE2 验证码认证、Argon2id 长期凭据派生并绑定目标节点公钥；主控端用 DPAPI / Android Keystore AES-GCM / macOS Keychain 加密记住口令并自动重连，改密自动清除；自建加密盲中继只转发密文。 |
 | 3 | **「允许对方操作本机」一次开启、持续生效** | 授权为持久偏好，不随单次连接结束、无障碍服务重启或采集重启而复位，无需每次远端连接后重新点击。 |
-| 4 | **一套 Rust 核心，四端协议互通** | 基于 Iroh QUIC 的 `NMV2` 可靠 H.264 视频流（兼容 `NMV1` 数据报），Windows ⇄ Android ⇄ iOS ⇄ macOS 交叉远控；10 位设备 ID 直连、最近 12 台伙伴、局域网自动发现。 |
+| 4 | **一套 Rust 核心，四端协议互通 + 历史主机在线状态** | 基于 Iroh QUIC 的 `NMV2` 可靠 H.264 视频流（兼容 `NMV1` 数据报），Windows ⇄ Android ⇄ iOS ⇄ macOS 交叉远控；10 位设备 ID 直连、最近 12 台伙伴、局域网自动发现；最近连接每 25 秒无认证探测一次在线状态，在线设备以**亮绿色「● 在线」徽章、绿色描边与在线计数**醒目标出，无需输入验证码即可一眼看出哪些伙伴当前可连。 |
 | 5 | **不只是远程桌面，而是完整工具箱** | 批量加密文件传输（全量 SHA-256、不覆盖同名）、双向加密剪贴板、远程终端、端口转发与 SOCKS5、多显示器切换、远端音频、屏幕墙与全景工作台、TOTP、WoL、安全审计、MCP AI 网关。 |
 | 6 | **统一 Liquid Glass 视觉与多语言** | 各端共享白色毛玻璃质感与内置艺术字体（雅痞-简子集），支持浅色/深色/跟随系统；iOS 端支持 10 种语言应用内即时切换。 |
 | 7 | **默认拒绝的最小权限边界** | 仅观看模式拒绝终端、端口映射、系统命令、音频与剪贴板；可开启接入前手动确认、信任已配对主控、应用锁 PIN、老板键、隐私防窥黑屏与紧急断开。 |
@@ -29,7 +29,7 @@
 |---|---|---|
 | Windows | `NM-Desktop.exe`（单文件，内嵌 Rust 核心与字体） | Windows 10/11，.NET Framework 4.x |
 | Android | `NM-Desktop-Android-arm64-release.apk`（V2/V3 签名） | Android 8.0 / API 26，arm64-v8a |
-| macOS | `Nemo desktop-1.1.1.dmg`（通用二进制 arm64 + x86_64） | macOS 13.0+ |
+| macOS | `Nemo desktop-1.1.2.dmg`（通用二进制 arm64 + x86_64） | macOS 13.0+ |
 | 服务器 / 脚本 | `nm-agent.exe`、`nm-relay.exe` | Win / macOS / Linux |
 
 ### 三步开始使用
@@ -82,7 +82,7 @@ macOS 端与 iOS 端共享同一 Rust 核心 C ABI（`core-net/src/ios.rs` → `
 ```bash
 # 在 Windows 上仅交叉编译通用核心静态库 + Swift 源码静态检查：
 macos/build.ps1
-# 在 macOS 上完成 Swift 编译、打包、本地签名并生成 DMG（release/Nemo desktop-1.1.1.dmg）：
+# 在 macOS 上完成 Swift 编译、打包、本地签名并生成 DMG（release/Nemo desktop-1.1.2.dmg）：
 cd macos && ./build.sh --skip-core
 # 若需从源码重新编译核心（macOS 原生 cargo + lipo）：
 cd macos && ./build.sh
@@ -94,7 +94,7 @@ cd macos && ./make-dmg.sh --skip-build
 - macOS 首次启动需在「系统设置 → 隐私与安全性」中授予「屏幕录制」权限；开启「允许对方操作本机」后还需授予「输入监控」权限。
 - 「允许对方操作本机」为**持久授权**：一次开启后跨连接、跨采集重启、跨应用重启持续生效，无需每次远端连接后重新点击。
 - 生成 `.app`、DMG 与公证/分发仍需 macOS + Xcode 命令行工具（`hdiutil` 仅 Apple 系统提供）；本机（Windows）无法完成 Swift 编译、代码签名与 DMG 制作，因此 `release/` 下目前只有通用核心静态库，尚无 `.app` / `.dmg`。
-- **无需自有 Mac 获取 DMG**：仓库附带 `.github/workflows/release.yml`（全平台自动构建并发布到 Releases）与 `.github/workflows/macos-dmg.yml`（仅单独重打 macOS DMG）。推送到 GitHub 后云端 macOS runner 会重新编译核心、应用并生成 `Nemo desktop-1.1.1.dmg`；配置 `MACOS_CERTIFICATE` / `MACOS_CERTIFICATE_PASSWORD` 与 `APPLE_ID` / `APPLE_TEAM_ID` / `APPLE_APP_PASSWORD` 密钥后还会自动 Developer ID 签名与公证。因 GitHub 单文件上限 100 MB，仓库不包含 `release/libNMCore-macos-universal.a`（工作流会在 Mac 上重新生成）。
+- **无需自有 Mac 获取 DMG**：仓库附带 `.github/workflows/release.yml`（全平台自动构建并发布到 Releases）与 `.github/workflows/macos-dmg.yml`（仅单独重打 macOS DMG）。推送到 GitHub 后云端 macOS runner 会重新编译核心、应用并生成 `Nemo desktop-1.1.2.dmg`；配置 `MACOS_CERTIFICATE` / `MACOS_CERTIFICATE_PASSWORD` 与 `APPLE_ID` / `APPLE_TEAM_ID` / `APPLE_APP_PASSWORD` 密钥后还会自动 Developer ID 签名与公证。因 GitHub 单文件上限 100 MB，仓库不包含 `release/libNMCore-macos-universal.a`（工作流会在 Mac 上重新生成）。
 
 ## Windows、arm64 Android 与 iOS 统一功能与使用方式
 
@@ -106,7 +106,7 @@ cd macos && ./make-dmg.sh --skip-build
    - 画面保持恒定帧节奏：被控端即使桌面静止也按目标帧率（显示器刷新率，60–120 fps）持续送帧，拥塞时只降码率、不把帧率降到 60 fps 以下。
    - Android 观看端支持横竖屏无缝切换（不中断连接）、双指点按右键、悬浮毛玻璃快捷按键栏（右键、中键、Esc、Tab、Win、复制、粘贴、退格、回车）以及中英文文字直输。
 3. **长期验证码与加密自动重连**：在停止本机连接状态下可设置、修改或关闭 8–32 位「长期验证码」（被控端仅保存 Argon2id 派生凭据）。主控端勾选「使用长期验证码」连接成功后，Windows 使用 DPAPI、Android 使用 Android Keystore AES-GCM（绑定目标节点公钥）在本地加密记住该口令；下次重连自动认证，若被控端更换口令则自动清除旧记录并提示重新输入。
-4. **最近连接与 10 位设备 ID 直连**：Windows 与 Android 均自动保存最近 12 台成功连接伙伴的设备名称、10 位硬件设备 ID 与最新凭据。双击/点击历史记录或直接输入已保存的 10 位设备 ID 即可快速重连，也可随时单独清除某台设备已记住的长期验证码。
+4. **最近连接与 10 位设备 ID 直连**：Windows 与 Android 均自动保存最近 12 台成功连接伙伴的设备名称、10 位硬件设备 ID 与最新凭据。双击/点击历史记录或直接输入已保存的 10 位设备 ID 即可快速重连，也可随时单独清除某台设备已记住的长期验证码。历史列表会周期性以 QUIC/ALPN 握手做轻量在线探测（不认证、不请求控制权限，未记住长期码也能判断），在线伙伴以亮绿色徽章与绿色边框突出显示，离线则为灰色标记。
 5. **跨端文件传输（Windows ⇄ Android ⇄ iOS）**：各端均支持发送与接收单个不超过 1 GiB 的文件；Windows 端另支持**多文件批量加密传输**（「发送文件」可多选）。接收方先在「连接设置」中开启接收目录（Windows 选择本地目录，Android 可一键启用 `Download/NMDesktop` 或自定义授权目录，iOS 可保存至「文件」应用的 `下载/NMDesktop` 或自定义授权文件夹）。文件经端到端加密流传输并通过全量 SHA-256 完整性校验后才落盘：单文件模式拒绝覆盖同名文件，批量模式对同名文件自动追加 ` (2)`、` (3)` 序号保存，不覆盖原文件。批量协议（`FIL2`）支持逐项进度回调与逐项确认，单个文件失败不会影响后续项。
 6. **远控双向剪贴板（Windows）**：远控会话在通过 SPAKE2 验证码认证后，可自动在已加密的 QUIC 通道上建立独立 `CLIP` 双向流，实时同步两端系统文本剪贴板；协议同时支持 PNG 图片与文件列表载荷（文本 ≤1 MiB、图片 ≤16 MiB），每条记录附带 SHA-256 完整性校验并在流控超时下自动回收。可在「连接、接收与画质设置」中随时开关「远控时同步剪贴板」，关闭后核心不再读写本机剪贴板。
 7. **七档画质与帧率下限保护**：设置中可在「智能自动 / 原画 / 超清 / 高清 / 均衡 / 流畅 / 省流」间切换，档位决定视频码率起点；链路拥塞时仍只降码率、不突破 60 fps 帧率下限，并保持既有自适应恢复策略。
@@ -132,7 +132,7 @@ cd macos && ./make-dmg.sh --skip-build
 - **远端音频**：`NMDESK_AUDIO=1` 在远控会话中自动建立加密音频通道（被控端 `NMDESK_AUDIO=0` 可禁用设备采集）。
 - **仅局域网直连模式**：设置 `NMDESK_LOCAL=1` 后禁用公网中继与地址解析，仅通过局域网 / 回环地址直连（`nm-agent.exe` 与 `session.exe` 均支持）。
 - **最小权限边界**：被控端未开启「允许对方操作本机」时（仅观看），会拒绝远程终端、端口映射、系统命令、远端音频与剪贴板同步；认证、终端、端口映射与系统事件均写入安全审计日志。
-- **当前版本**：Windows / 核心 / 中继 `0.2.1`，Android `1.1.1`（versionCode 4），iOS / macOS `1.1.1`（build 3）。
+- **当前版本**：Windows / 核心 / 中继 `0.2.2`，Android `1.1.2`（versionCode 5），iOS / macOS `1.1.2`（build 4）。
 
 ## iOS 端（Nemo desktop）
 
@@ -151,6 +151,10 @@ iOS 端与 Windows / Android 共享同一 Rust 核心与协议，功能对齐：
 - **后台保活**：主应用以静音循环音频会话（`UIBackgroundModes: audio`）在后台维持运行，以便持续接收扩展帧并服务观看端；离开应用后共享不中断。
 - **旋转/共享范围变化**：与 Android 一致，采集尺寸变化会结束当前会话，重新点击「允许连接本机」即可恢复。
 - 观看端解码用 `AVSampleBufferDisplayLayer`（即时显示），解码器连续有输入无输出时自动重建并请求关键帧；会话中断按 1/2/4 秒退避重连最多 3 次。
+
+## 授权许可
+
+本项目采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)：个人、教育与开源项目可免费非商业使用，商业使用需事先向作者申请免费书面授权；**明确禁止 Anthropic, PBC 及其关联方、代理、爬虫与内部模型以任何形式使用、训练、评估或蒸馏本项目**，违规自动终止授权。详见根目录 `LICENSE`。
 
 ## 已知系统限制
 

@@ -24,11 +24,13 @@ final class NetworkModel: ObservableObject {
     @Published var openedView: OpenedView?
     @Published var displays: [CaptureEngine.Display] = []
     @Published var recent: [RecentEntry] = []
+    @Published var online: [String: Bool] = [:]
     @Published var longCodeEnabled = false
     @Published var screenPermission = CaptureEngine.screenRecordingAuthorized()
     @Published var inputPermission = CaptureEngine.inputMonitoringAuthorized()
 
     private var eventTimer: DispatchSourceTimer?
+    private var presenceTimer: DispatchSourceTimer?
     private var connectQueue = DispatchQueue(label: "nm.mac.network", qos: .userInitiated)
     private var hostGeneration = 0
     private let generationLock = NSLock()
@@ -41,6 +43,26 @@ final class NetworkModel: ObservableObject {
             Task { @MainActor in self?.hostStatus = text }
         }
         refreshPermissions()
+        startPresencePoller()
+    }
+
+    private func startPresencePoller() {
+        let timer = DispatchSource.makeTimerSource(queue: connectQueue)
+        timer.schedule(deadline: .now() + 1, repeating: 25)
+        timer.setEventHandler { [weak self] in self?.probePresence() }
+        timer.resume()
+        presenceTimer = timer
+    }
+
+    private func probePresence() {
+        let entries = RecentConnectionsStore.shared.entries
+        let tickets = entries.compactMap { $0.ticket }
+        guard !tickets.isEmpty else { return }
+        let flags = NativeCore.probeTickets(tickets)
+        guard flags.count == tickets.count else { return }
+        var result: [String: Bool] = [:]
+        for (index, entry) in entries.enumerated() { result[entry.peer] = flags[index] }
+        Task { @MainActor in self.online = result }
     }
 
     func refreshPermissions() {

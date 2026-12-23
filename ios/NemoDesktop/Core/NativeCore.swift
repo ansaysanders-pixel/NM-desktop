@@ -225,4 +225,15 @@ enum NativeCore {
 
     /// Next remote input message, or nil when the queue is empty.
     static func pollControl() -> Data? { takeBytes(nm_core_poll_control()) }
+
+    /// Presence of recently connected partners (same order as `tickets`).
+    static func probeTickets(_ tickets: [String]) -> [Bool] {
+        guard !tickets.isEmpty else { return [] }
+        let joined = tickets.joined(separator: "\n")
+        return joined.withCString { raw in
+            guard let answer = try? unwrap(nm_core_probe_tickets(raw)) else { return tickets.map { _ in false } }
+            let flags = answer.split(separator: "|", omittingEmptySubsequences: false)
+            return tickets.indices.map { idx in idx < flags.count && flags[idx] == "1" }
+        }
+    }
 }

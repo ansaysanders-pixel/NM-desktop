@@ -124,6 +124,19 @@ pub extern "system" fn Java_com_nmdesktop_app_NativeCore_ping(
 }
 
 #[no_mangle]
+pub extern "system" fn Java_com_nmdesktop_app_NativeCore_probeTickets(
+    mut env: JNIEnv, _class: JClass, tickets: JString,
+) -> jstring {
+    let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| -> Result<String> {
+        let raw = String::from(env.get_string(&tickets)?);
+        let list: Vec<String> = raw.lines().map(str::trim).filter(|line| !line.is_empty()).map(str::to_owned).collect();
+        let flags = mobile::probe_tickets(&list)?;
+        Ok(flags.iter().map(|online| if *online { "1" } else { "0" }).collect::<Vec<_>>().join("|"))
+    })).unwrap_or_else(|_| Err(anyhow!("network core encountered an internal error")));
+    response(&mut env, result)
+}
+
+#[no_mangle]
 pub extern "system" fn Java_com_nmdesktop_app_NativeCore_sendFileFd(
     mut env: JNIEnv,
     _class: JClass,

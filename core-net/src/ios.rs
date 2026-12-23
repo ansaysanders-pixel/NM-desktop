@@ -370,3 +370,19 @@ pub extern "C" fn nm_core_poll_control() -> *mut nm_buffer {
 pub extern "C" fn nm_core_path_info() -> *mut c_char {
     text(catch_unwind(mobile::path_info).unwrap_or_else(|_| Err(anyhow::anyhow!(INTERNAL_NETWORK))))
 }
+
+/// Checks presence of recently connected partners. `tickets` holds one endpoint
+/// ticket per line; returns `ok:1|0|...` in the same order.
+///
+/// # Safety
+/// `tickets` must point to a valid NUL-terminated string for the duration of the call.
+#[no_mangle]
+pub unsafe extern "C" fn nm_core_probe_tickets(tickets: *const c_char) -> *mut c_char {
+    let result = catch_unwind(AssertUnwindSafe(|| -> Result<String> {
+        let raw = unsafe { read_str(tickets)? };
+        let list: Vec<String> = raw.lines().map(str::trim).filter(|line| !line.is_empty()).map(str::to_owned).collect();
+        let flags = mobile::probe_tickets(&list)?;
+        Ok(flags.iter().map(|online| if *online { "1" } else { "0" }).collect::<Vec<_>>().join("|"))
+    })).unwrap_or_else(|_| Err(anyhow::anyhow!("{INTERNAL_NETWORK}")));
+    text(result)
+}

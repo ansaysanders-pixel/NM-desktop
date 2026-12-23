@@ -4,7 +4,7 @@
 use anyhow::{anyhow, bail, ensure, Context, Result};
 use iroh::{endpoint::presets, Endpoint, SecretKey};
 use iroh_tickets::{endpoint::EndpointTicket, Ticket};
-use std::{path::PathBuf, sync::{Arc, Mutex}, time::{Duration, Instant}};
+use std::{path::PathBuf, sync::{Arc, Mutex, OnceLock}, time::{Duration, Instant}};
 use tokio::runtime::Runtime;
 use zeroize::{Zeroize, Zeroizing};
 use crate::{
@@ -171,6 +171,59 @@ pub fn parse_ticket(raw: &str) -> Result<EndpointTicket> {
 /// Device ID of the node a ticket points at, without connecting to it.
 pub fn ticket_peer(raw: &str) -> Result<String> {
     Ok(parse_ticket(raw)?.endpoint_addr().id.to_string())
+}
+
+/// Checks which recently connected partners are currently online.
+/// Uses only the QUIC/ALPN handshake on the existing endpoint (no authentication),
+/// returning presence in the same order as `raw_tickets`.
+static PROBE: OnceLock<(Arc<Runtime>, Endpoint)> = OnceLock::new();
+
+/// Presence probing needs no app identity or credentials, so it can also run
+/// while the host/viewer session is stopped. Reuses the live endpoint when one
+/// exists, otherwise keeps one lightweight ephemeral endpoint for probes.
+fn probe_handle() -> Result<(Arc<Runtime>, Endpoint)> {
+    if let Ok(guard) = STATE.lock() {
+        if let Some(state) = guard.as_ref() {
+            return Ok((state.runtime.clone(), state.endpoint.clone()));
+        }
+    }
+    if let Some(existing) = PROBE.get() {
+        return Ok((existing.0.clone(), existing.1.clone()));
+    }
+    let runtime = Arc::new(tokio::runtime::Builder::new_multi_thread().enable_all().worker_threads(2).build()?);
+    let endpoint = runtime.block_on(async {
+        Endpoint::builder(presets::N0).alpns(vec![ALPN.to_vec()]).bind().await
+    })?;
+    let _ = PROBE.set((runtime.clone(), endpoint.clone()));
+    Ok((runtime, endpoint))
+}
+
+pub fn probe_tickets(raw_tickets: &[String]) -> Result<Vec<bool>> {
+    ensure!(raw_tickets.len() <= 64, "too many probe targets");
+    let (runtime, endpoint) = probe_handle()?;
+    Ok(runtime.block_on(async move {
+        let _ = tokio::time::timeout(Duration::from_secs(5), endpoint.online()).await;
+        let mut tasks = Vec::with_capacity(raw_tickets.len());
+        for (index, raw) in raw_tickets.iter().enumerate() {
+            let endpoint = endpoint.clone();
+            let raw = raw.clone();
+            tasks.push(tokio::spawn(async move {
+                let online = match parse_ticket(&raw) {
+                    Ok(ticket) => tokio::time::timeout(Duration::from_secs(4),
+                        endpoint.connect(ticket.endpoint_addr().clone(), ALPN))
+                        .await.ok().and_then(|result| result.ok()).is_some(),
+                    Err(_) => false,
+                };
+                (index, online)
+            }));
+        }
+        let mut results = Vec::with_capacity(tasks.len());
+        for task in tasks {
+            if let Ok(item) = task.await { results.push(item); }
+        }
+        results.sort_by_key(|item| item.0);
+        results.into_iter().map(|(_, online)| online).collect()
+    }))
 }
 
 /// Argon2id credential for a long code: 16 salt bytes followed by 32 key bytes.

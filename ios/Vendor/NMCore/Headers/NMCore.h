@@ -13,6 +13,10 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/// Checks presence of recently connected partners. `tickets` holds one endpoint
+/// ticket per line; returns `ok:1|0|...` in the same order.
+char *NM_CORE_RETURNS_NONNULL nm_core_probe_tickets(const char *NM_CORE_NONNULL tickets);
+
 #if defined(__cplusplus)
 #define NM_CORE_NULLABLE
 #define NM_CORE_NONNULL
@@ -26,6 +30,10 @@
 #define NM_CORE_NONNULL _Nonnull
 #define NM_CORE_RETURNS_NONNULL _Nonnull
 #endif
+
+/// Checks presence of recently connected partners. `tickets` holds one endpoint
+/// ticket per line; returns `ok:1|0|...` in the same order.
+char *NM_CORE_RETURNS_NONNULL nm_core_probe_tickets(const char *NM_CORE_NONNULL tickets);
 
 #if defined(__cplusplus)
 extern "C" {
@@ -159,6 +167,10 @@ struct nm_buffer *NM_CORE_NULLABLE nm_core_poll_control(void);
 
 /// Selected path of the open session, e.g. `NMV2 P2P RTT 12 ms`.
 char *NM_CORE_RETURNS_NONNULL nm_core_path_info(void);
+
+/// Checks presence of recently connected partners. `tickets` holds one endpoint
+/// ticket per line; returns `ok:1|0|...` in the same order.
+char *NM_CORE_RETURNS_NONNULL nm_core_probe_tickets(const char *NM_CORE_NONNULL tickets);
 
 #if defined(__cplusplus)
 }

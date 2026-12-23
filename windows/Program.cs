@@ -20,6 +20,7 @@ using System.Windows.Media.Effects;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Windows.Shell;
+using System.Windows.Threading;
 using WinForms = System.Windows.Forms;
 using Drawing = System.Drawing;
 
@@ -610,6 +611,9 @@ namespace NMDesktop
 
         private readonly ListBox recentList;
         private readonly FrameworkElement recentEmptyState;
+        private readonly Dictionary<string, bool> onlineStates = new Dictionary<string, bool>();
+        private DispatcherTimer probeTimer;
+        private int probing;
 
         private Process listener, outgoing;
         private string ticket;
@@ -896,6 +900,7 @@ namespace NMDesktop
             Closed += delegate
             {
                 exiting = true;
+                if (probeTimer != null) probeTimer.Stop();
                 StopProcess(listener, true);
                 StopProcess(outgoing, true, true);
                 tray.Visible = false;
@@ -929,8 +934,68 @@ namespace NMDesktop
             };
 
             RefreshHistory();
+            probeTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(25) };
+            probeTimer.Tick += delegate { StartHistoryProbe(); };
+            probeTimer.Start();
+            StartHistoryProbe();
             UpdateHostControls();
             UpdateClientControls();
+        }
+
+        /// <summary>
+        /// Probes recently connected partners for liveness without authentication,
+        /// so online hosts are highlighted in bright green even when no long-term
+        /// code was remembered.
+        /// </summary>
+        private void StartHistoryProbe()
+        {
+            if (exiting || Interlocked.Exchange(ref probing, 1) != 0) return;
+            var targets = new List<RecentConnection>(history.Entries);
+            if (targets.Count == 0) { Interlocked.Exchange(ref probing, 0); return; }
+            Task.Run(delegate
+            {
+                try
+                {
+                    ExtractHelper();
+                    string listFile = System.IO.Path.Combine(helperDirectory, "probe-targets.txt");
+                    using (var writer = new StreamWriter(listFile, false, new UTF8Encoding(false)))
+                        foreach (var entry in targets)
+                            if (!String.IsNullOrEmpty(entry.Ticket)) writer.WriteLine(entry.Ticket);
+                    var info = new ProcessStartInfo(helperPath,
+                        "probe " + QuoteArgument(identityPath) + " " + QuoteArgument(listFile))
+                    {
+                        UseShellExecute = false,
+                        CreateNoWindow = true,
+                        RedirectStandardOutput = true,
+                        StandardOutputEncoding = Encoding.UTF8
+                    };
+                    var updates = new Dictionary<string, bool>();
+                    using (var process = new Process { StartInfo = info })
+                    {
+                        process.Start();
+                        string line;
+                        while ((line = process.StandardOutput.ReadLine()) != null)
+                        {
+                            var parts = line.Split('|');
+                            int index;
+                            if (parts.Length == 3 && parts[0] == "PROBE" &&
+                                int.TryParse(parts[1], out index) && index >= 0 && index < targets.Count)
+                                updates[targets[index].Peer] = parts[2] == "ONLINE";
+                        }
+                        if (!process.WaitForExit(15000)) process.Kill();
+                    }
+                    if (updates.Count > 0 && !exiting)
+                    {
+                        Ui(delegate
+                        {
+                            foreach (var pair in updates) onlineStates[pair.Key] = pair.Value;
+                            RefreshHistory();
+                        });
+                    }
+                }
+                catch { }
+                finally { Interlocked.Exchange(ref probing, 0); }
+            });
         }
 
         private bool savedAllowControl;
@@ -3024,9 +3089,17 @@ namespace NMDesktop
                 recentList.Items.Add(CreateHistoryListItem(entry));
             }
             int count = history.Entries.Count;
+            int onlineCount = 0;
+            foreach (var item in history.Entries)
+            {
+                bool state;
+                if (onlineStates.TryGetValue(item.Peer, out state) && state) onlineCount++;
+            }
             recentEmptyState.Visibility = count == 0 ? Visibility.Visible : Visibility.Collapsed;
             recentList.Visibility = count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            knownDeviceLabel.Text = count == 0 ? "暂无连接记录" : ("已保存 " + count + " 台伙伴设备");
+            knownDeviceLabel.Text = count == 0 ? "暂无连接记录"
+                : ("已保存 " + count + " 台伙伴设备 · 在线 " + onlineCount);
+            knownDeviceLabel.Foreground = onlineCount > 0 ? GlassTheme.Emerald : GlassTheme.Ink;
         }
 
         private ListBoxItem CreateHistoryListItem(RecentConnection entry)
@@ -3039,12 +3112,14 @@ namespace NMDesktop
             string savedPart = entry.ProtectedCode != null ? " · 已记住长期码" : "";
             string subtitle = numberPart + "  ·  " + entry.Time.ToLocalTime().ToString("MM-dd HH:mm") + "  ·  " + modePart + savedPart;
 
+            bool online;
+            bool known = onlineStates.TryGetValue(entry.Peer, out online);
             var rowCard = new Border
             {
                 CornerRadius = new CornerRadius(14),
                 Background = GlassTheme.GlassElevatedFill,
-                BorderBrush = GlassTheme.SpecularBorder,
-                BorderThickness = new Thickness(1),
+                BorderBrush = online ? GlassTheme.Emerald : GlassTheme.SpecularBorder,
+                BorderThickness = online ? new Thickness(1.6) : new Thickness(1),
                 Padding = new Thickness(13, 9, 13, 9),
                 Margin = new Thickness(0, 0, 0, 6)
             };
@@ -3070,8 +3145,21 @@ namespace NMDesktop
                 recentList.SelectedItem = rowCard.Parent;
                 OpenRecent();
             };
-            Grid.SetColumn(quickBtn, 1);
-            rowGrid.Children.Add(quickBtn);
+            var statusBadge = new Border
+            {
+                CornerRadius = new CornerRadius(10),
+                Background = online ? GlassTheme.Emerald : GlassTheme.GlassWellFill,
+                Padding = new Thickness(9, 3, 9, 3),
+                Margin = new Thickness(0, 0, 0, 6),
+                HorizontalAlignment = HorizontalAlignment.Right
+            };
+            statusBadge.Child = MakeText(online ? "● 在线" : (known ? "○ 离线" : "○ 检测中"),
+                11, true, online ? Brushes.White : GlassTheme.Muted);
+            var rightStack = new StackPanel { HorizontalAlignment = HorizontalAlignment.Right };
+            rightStack.Children.Add(statusBadge);
+            rightStack.Children.Add(quickBtn);
+            Grid.SetColumn(rightStack, 1);
+            rowGrid.Children.Add(rightStack);
 
             rowCard.Child = rowGrid;
 

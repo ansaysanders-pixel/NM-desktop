@@ -233,7 +233,7 @@ impl Gateway {
                 ("capabilities".into(), Json::Object(vec![("tools".into(), Json::Object(vec![]))])),
                 ("serverInfo".into(), Json::Object(vec![
                     ("name".into(), Json::Str("nm-desktop".into())),
-                    ("version".into(), Json::Str("0.2.1".into())),
+                    ("version".into(), Json::Str("0.2.2".into())),
                 ])),
             ]),
             "tools/list" => Self::tool_definitions(),
@@ -272,7 +272,7 @@ impl Gateway {
         if self.paused { bail!("MCP gateway is paused by the host (hotkey or NMDESK_MCP_PAUSE=1)"); }
         let arg = |key: &str| args.get(key).map(Json::string).unwrap_or_default();
         match name {
-            "nm_version" => Ok("NM Desktop 0.2.1 · capabilities=clipboard,batch-files,terminal,portmap,sysctl,mcp".into()),
+            "nm_version" => Ok("NM Desktop 0.2.2 · capabilities=clipboard,batch-files,terminal,portmap,sysctl,mcp".into()),
             "nm_device_info" => {
                 let number = std::env::var("NMDESK_DEVICE_ID").unwrap_or_default();
                 let name = std::env::var("NMDESK_DEVICE_NAME").or_else(|_| std::env::var("COMPUTERNAME"))

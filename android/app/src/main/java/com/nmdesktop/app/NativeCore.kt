@@ -18,6 +18,7 @@ object NativeCore {
     @JvmStatic external fun pollHostEvent(): String?
     @JvmStatic external fun deriveLong(code: String): ByteArray?
     @JvmStatic external fun ping(ticket: String, code: String, longCode: Boolean): String
+    @JvmStatic external fun probeTickets(tickets: String): String
     @JvmStatic external fun sendFileFd(
         ticket: String,
         code: String,

@@ -1,6 +1,6 @@
 name: Build macOS DMG
 
-# Builds release/Nemo desktop-1.1.1.dmg on a hosted Apple Silicon Mac.
+# Builds release/Nemo desktop-1.1.2.dmg on a hosted Apple Silicon Mac.
 # No local Mac required: push this repository to GitHub, open Actions →
 # "Build macOS DMG" → Run workflow, then download the DMG artifact.
 on:
@@ -43,10 +43,10 @@ jobs:
           codesign --force --deep --timestamp --options runtime \
             --entitlements macos/NemoDesktopMac/NemoDesktopMac.entitlements \
             --sign "$IDENTITY" "release/Nemo desktop.app"
-          rm -f "release/Nemo desktop-1.1.1.dmg"
+          rm -f "release/Nemo desktop-1.1.2.dmg"
           hdiutil create -volname "Nemo desktop" -srcfolder "release/Nemo desktop.app" \
-            -ov -format UDZO "release/Nemo desktop-1.1.1.dmg"
-          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.1.dmg"
+            -ov -format UDZO "release/Nemo desktop-1.1.2.dmg"
+          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.2.dmg"
 
       - name: Notarize DMG (optional)
         if: ${{ env.APPLE_ID != '' }}
@@ -55,14 +55,14 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          xcrun notarytool submit "release/Nemo desktop-1.1.1.dmg" \
+          xcrun notarytool submit "release/Nemo desktop-1.1.2.dmg" \
             --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" \
             --wait
-          xcrun stapler staple "release/Nemo desktop-1.1.1.dmg"
+          xcrun stapler staple "release/Nemo desktop-1.1.2.dmg"
 
       - name: Upload DMG
         uses: actions/upload-artifact@v4
         with:
           name: Nemo-desktop-macOS-dmg
-          path: release/Nemo desktop-1.1.1.dmg
+          path: release/Nemo desktop-1.1.2.dmg
           if-no-files-found: error

@@ -36,6 +36,9 @@ jobs:
 
   android:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -44,9 +47,10 @@ jobs:
           java-version: '17'
       - name: Accept Android SDK licenses and install platform / NDK
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
-          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER="$(ls -1 "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)"
+          echo "Using $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018"
           ls "$ANDROID_HOME/ndk/27.2.12479018/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android26-clang"
       - uses: dtolnay/rust-toolchain@stable
         with:
@@ -117,10 +121,10 @@ jobs:
           codesign --force --deep --timestamp --options runtime \
             --entitlements macos/NemoDesktopMac/NemoDesktopMac.entitlements \
             --sign "$IDENTITY" "release/Nemo desktop.app"
-          rm -f "release/Nemo desktop-1.1.1.dmg"
+          rm -f "release/Nemo desktop-1.1.2.dmg"
           hdiutil create -volname "Nemo desktop" -srcfolder "release/Nemo desktop.app" \
-            -ov -format UDZO "release/Nemo desktop-1.1.1.dmg"
-          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.1.dmg"
+            -ov -format UDZO "release/Nemo desktop-1.1.2.dmg"
+          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.2.dmg"
       - name: Notarize DMG (optional)
         if: ${{ env.APPLE_ID != '' }}
         env:
@@ -128,13 +132,13 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          xcrun notarytool submit "release/Nemo desktop-1.1.1.dmg" \
+          xcrun notarytool submit "release/Nemo desktop-1.1.2.dmg" \
             --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
-          xcrun stapler staple "release/Nemo desktop-1.1.1.dmg"
+          xcrun stapler staple "release/Nemo desktop-1.1.2.dmg"
       - uses: actions/upload-artifact@v4
         with:
           name: macos-dmg
-          path: release/Nemo desktop-1.1.1.dmg
+          path: release/Nemo desktop-1.1.2.dmg
 
   release:
     needs: [windows, android, macos]
@@ -160,7 +164,7 @@ jobs:
             ### 安装包
             - **Windows**：`NM-Desktop.exe`（单文件绿色版，Windows 10/11）、`nm-agent.exe`（无桌面守护端）、`nm-relay.exe`（自建加密盲中继）
             - **Android**：`NM-Desktop-Android-arm64-release.apk`（arm64-v8a，Android 8.0+）
-            - **macOS**：`Nemo desktop-1.1.1.dmg`（通用二进制 arm64 + x86_64，macOS 13+）
+            - **macOS**：`Nemo desktop-1.1.2.dmg`（通用二进制 arm64 + x86_64，macOS 13+）
 
             ### 快速上手
             1. 被控端点「允许连接本机」，把连接凭据与验证码发给对方；需要对方操作本机时打开「允许对方操作本机」（持续有效，不必每次重点）。
@@ -173,4 +177,4 @@ jobs:
             dist/nm-agent.exe
             dist/nm-relay.exe
             dist/NM-Desktop-Android-arm64-release.apk
-            dist/Nemo desktop-1.1.1.dmg
+            dist/Nemo desktop-1.1.2.dmg

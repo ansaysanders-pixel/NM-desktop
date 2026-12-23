@@ -2,6 +2,7 @@
 use anyhow::{bail, Context, Result};
 use iroh::{endpoint::presets, Endpoint, EndpointAddr, RelayMode, TransportAddr};
 use iroh_tickets::{endpoint::EndpointTicket, Ticket};
+#[cfg_attr(not(windows), allow(unused_imports))]
 use nm_core_net_probe::{audio, auth, audit, clipboard, file_transfer::{self, ConflictPolicy}, identity, portmap, rate_limit::Limiter, sysctl, terminal, totp, view_protocol};
 #[cfg(windows)]
 use nm_core_net_probe::{keymap, view_protocol::DeviceInfo, windows_media::Source, windows_stream::DesktopStream};
@@ -62,6 +63,9 @@ async fn main() -> Result<()> {
             println!("Discovered: {}|{}|{}|{}", peer.address, peer.number, peer.name, peer.node);
         }
         return Ok(());
+    }
+    if args.len() == 4 && args[1] == "probe" {
+        return probe_peers(&args[2], &args[3]).await;
     }
     if args.len() < 3 { bail!("usage: session listen|host <identity-file> | session ping|view <identity-file> <endpoint-ticket>"); }
     if args[1] == "ticket-peer" && args.len() == 3 {
@@ -1031,6 +1035,45 @@ async fn sys_command(secret: iroh::SecretKey, code: Zeroizing<String>, raw: &str
     send.write_all(&request).await?;
     println!("System command sent: {action}");
     let _ = tokio::time::timeout(Duration::from_secs(5), recv.read_to_end(64)).await;
+    endpoint.close().await;
+    Ok(())
+}
+
+/// Lightweight presence probe for recently connected partners.
+/// Performs only the QUIC/ALPN handshake (no SPAKE2 authentication and no
+/// control privileges), so it works even when no long-term code is remembered.
+async fn probe_peers(identity_file: &str, list_file: &str) -> Result<()> {
+    let text = std::fs::read_to_string(list_file).context("read probe list")?;
+    let tickets: Vec<String> = text.lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && line.len() <= 8192)
+        .map(str::to_owned)
+        .collect();
+    anyhow::ensure!(tickets.len() <= 64, "too many probe targets");
+    if tickets.is_empty() { return Ok(()); }
+    let secret = identity::load_or_create(&PathBuf::from(identity_file))?;
+    let endpoint = endpoint_builder(&secret)?.bind().await?;
+    let mut tasks = Vec::with_capacity(tickets.len());
+    for (index, raw) in tickets.into_iter().enumerate() {
+        let endpoint = endpoint.clone();
+        tasks.push(tokio::spawn(async move {
+            let online = match raw.parse::<EndpointTicket>() {
+                Ok(ticket) => tokio::time::timeout(Duration::from_secs(4),
+                    endpoint.connect(ticket.endpoint_addr().clone(), ALPN))
+                    .await.ok().and_then(|result| result.ok()).is_some(),
+                Err(_) => false,
+            };
+            (index, online)
+        }));
+    }
+    let mut results = Vec::with_capacity(tasks.len());
+    for task in tasks {
+        if let Ok(result) = task.await { results.push(result); }
+    }
+    results.sort_by_key(|item| item.0);
+    for (index, online) in results {
+        println!("PROBE|{}|{}", index, if online { "ONLINE" } else { "OFFLINE" });
+    }
     endpoint.close().await;
     Ok(())
 }
