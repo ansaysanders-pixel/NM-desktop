@@ -40,7 +40,13 @@ if [ "$(uname -s)" = "Darwin" ]; then
     exit 0
 fi
 
-# Cross-compilation from Windows / Linux.
+# Cross-compilation from Windows / Linux is no longer bundled: it required local
+# vendored crates.io patches (macos/vendor/), which have been removed from this repo.
+# Build the macOS core natively on macOS or via GitHub Actions instead.
+echo "error: macOS cross-compilation from Windows/Linux requires removed macos/vendor patches." >&2
+echo "Run macos/build.sh on macOS or use .github/workflows/release.yml instead." >&2
+exit 1
+
 NDK_DIR="${ANDROID_NDK_HOME:-$ROOT/.toolchains/android/ndk/27.2.12479018}"
 LLVM="$NDK_DIR/toolchains/llvm/prebuilt/windows-x86_64"
 if [ ! -f "$LLVM/bin/clang.exe" ]; then

@@ -22,6 +22,9 @@ node_modules/
 # Third-party reference checkout kept locally only; never publish to this repository.
 kuku-remote/
 
+# Local vendored crates.io patches used only for Windows cross-compile experiments.
+macos/vendor/
+
 # Release artifacts are produced by .github/workflows/release.yml and uploaded to GitHub Releases.
 release/
 NMdesk_0.1.0.apk.1

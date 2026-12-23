@@ -90,7 +90,7 @@ cd macos && ./build.sh
 cd macos && ./make-dmg.sh --skip-build
 ```
 
-- Windows 交叉编译使用自带 Android NDK 的 clang、`macos/sdk-shim/include` 最小 Apple 头文件垫片，以及 `macos/vendor/` 下仅启用 `rlib` 的 `iroh` / `iroh-relay` 构建补丁；`macos/Scripts/make-universal.py` 将两个 Mach-O 静态库合成为 universal 库。
+- macOS 核心静态库由 `macos/Scripts/build-core.sh` 在 macOS / GitHub Actions 上原生编译（`cargo rustc --release --lib --crate-type staticlib` + `lipo`）；第三方 crate 补丁源码不再随仓库分发。
 - macOS 首次启动需在「系统设置 → 隐私与安全性」中授予「屏幕录制」权限；开启「允许对方操作本机」后还需授予「输入监控」权限。
 - 「允许对方操作本机」为**持久授权**：一次开启后跨连接、跨采集重启、跨应用重启持续生效，无需每次远端连接后重新点击。
 - 生成 `.app`、DMG 与公证/分发仍需 macOS + Xcode 命令行工具（`hdiutil` 仅 Apple 系统提供）；本机（Windows）无法完成 Swift 编译、代码签名与 DMG 制作，因此 `release/` 下目前只有通用核心静态库，尚无 `.app` / `.dmg`。
