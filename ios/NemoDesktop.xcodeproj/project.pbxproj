@@ -1,0 +1,934 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		A78F452C458AC30CFB166D1E /* Cards.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 57466CAE8212B5555AB4E82A /* Cards.swift */;
+		};
+
+		894CC12D95EA94813B30C137 /* Dialogs.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 1E00515A6EF2EF7F770860BC /* Dialogs.swift */;
+		};
+
+		99E5B426EE41838DC5887635 /* NemoDesktopApp.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = C523B91DD09116F852E7D10A /* NemoDesktopApp.swift */;
+		};
+
+		CB88FBBA7F6E142AA97BC5A5 /* Pickers.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 3A923FCC46D7F0B0A427453E /* Pickers.swift */;
+		};
+
+		43FD0803B4EF43AC06B94AEF /* RootView.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 6016EBD259CEA3A7A801079D /* RootView.swift */;
+		};
+
+		86EF7508835246198D510E31 /* Theme.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 704310A04380FD3F83DFBC2D /* Theme.swift */;
+		};
+
+		024CDDBCBBD25FEC613ECB2E /* BroadcastClient.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 5096E5A46E641D8A722E1049 /* BroadcastClient.swift */;
+		};
+
+		A4D69E641ABA9F57F4791E9C /* H264Encoder.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = B0CAE664574E32B257B01CEC /* H264Encoder.swift */;
+		};
+
+		E029F5DF218CC242C523DA11 /* InfoPlist.xcstrings in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = 1E8EE74F9178EBC8BA471502 /* InfoPlist.xcstrings */;
+		};
+
+		35C0E665727B0CF26C88468B /* SampleHandler.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 398835FE23EB625A1898B22B /* SampleHandler.swift */;
+		};
+
+		3AA0AD5744E3F8C1E183793A /* DeviceModel.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 1C399A1D7DEA13477540154C /* DeviceModel.swift */;
+		};
+
+		75394AB1905C3F30224CDB6D /* HostSession.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = E6B7FE5641DD77A5C76D6FAE /* HostSession.swift */;
+		};
+
+		35E8824AFD8F5843B8936AE0 /* KeepAlive.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = C16F7BA9DB4B6291556E3712 /* KeepAlive.swift */;
+		};
+
+		E9F4B63B006B831A90C5700C /* L10n.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 1531CCFE9E685DBD92BD0684 /* L10n.swift */;
+		};
+
+		50F74D4801B1F122653B2BFE /* L10n.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 1531CCFE9E685DBD92BD0684 /* L10n.swift */;
+		};
+
+		9317FE7FFBFF56AA3355CBF0 /* NativeCore.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 4962E73292570A36E2CBCE2E /* NativeCore.swift */;
+		};
+
+		06C80DA95D2CE84D3A7D4D40 /* NetworkController.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 25E2147213C1B451B5B58929 /* NetworkController.swift */;
+		};
+
+		F232D76277621B346D277418 /* StatusMessages.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = E28AD654F3A75D7F0A096AF7 /* StatusMessages.swift */;
+		};
+
+		95C297DEFFA49AB9A81DA2BA /* Support.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = FD97CDFBB967236BAA3964D7 /* Support.swift */;
+		};
+
+		1DBE7A1FB4379BDE2A2CC813 /* Support.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = FD97CDFBB967236BAA3964D7 /* Support.swift */;
+		};
+
+		0427AFC6B69B35D942B87E11 /* ViewerPresenter.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = D2F7B73FDBEF4CFB98B34488 /* ViewerPresenter.swift */;
+		};
+
+		93B1E5FD3C8223D6497183F1 /* Assets.xcassets in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = 8A95951F9E63083A92559825 /* Assets.xcassets */;
+		};
+
+		F6EA3720EABEC8A495BF86C6 /* InfoPlist.xcstrings in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = A620D6B222E6B982CBF39CE5 /* InfoPlist.xcstrings */;
+		};
+
+		BDD5A89013C48320A00F4821 /* Localizable.xcstrings in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = 2C9F54AA40A7C127C31E6B4E /* Localizable.xcstrings */;
+		};
+
+		00AB4896CD0F2FE407955E1D /* Localizable.xcstrings in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = 2C9F54AA40A7C127C31E6B4E /* Localizable.xcstrings */;
+		};
+
+		EDF57FD4C9751A3AB60A7C7F /* nmdesk_art.otf in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = 484B65A561EF1612CFBCC7EA /* nmdesk_art.otf */;
+		};
+
+		337FEFB7B762B5105251D16C /* BroadcastLink.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 27AD4E7C614AF3FC4A8CC22A /* BroadcastLink.swift */;
+		};
+
+		A0973D90CC2302132A3DDED1 /* BroadcastLink.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 27AD4E7C614AF3FC4A8CC22A /* BroadcastLink.swift */;
+		};
+
+		CA9BC4211E76053089E27FA5 /* BroadcastMessages.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 344EAA71EBD80A996B9FDA76 /* BroadcastMessages.swift */;
+		};
+
+		75AA0E11BF2546C04A8ECC5C /* BroadcastMessages.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 344EAA71EBD80A996B9FDA76 /* BroadcastMessages.swift */;
+		};
+
+		26B4C533AE6D1C66DDCF7A13 /* ByteCoding.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 5FA8E653A676F4B14ECE4256 /* ByteCoding.swift */;
+		};
+
+		C37BA9AD88A8C5A52EFDF620 /* ByteCoding.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 5FA8E653A676F4B14ECE4256 /* ByteCoding.swift */;
+		};
+
+		1669303D0497B79E129FFD39 /* H264AnnexB.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = AB611952F7B12CF6C2927B35 /* H264AnnexB.swift */;
+		};
+
+		C578ED627F1BD9A799364A24 /* H264AnnexB.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = AB611952F7B12CF6C2927B35 /* H264AnnexB.swift */;
+		};
+
+		605953160B6F02CE9119F163 /* DeviceNumber.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = FDD606B57C4A43758DF601F8 /* DeviceNumber.swift */;
+		};
+
+		7CD5609CE55DBC6C281B3844 /* FileTransferStore.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 21CC8503C5DCFFD868EB04FF /* FileTransferStore.swift */;
+		};
+
+		429A3597E97C379353953DE8 /* RecentConnectionsStore.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = C05A46EE1791D0B73B57C971 /* RecentConnectionsStore.swift */;
+		};
+
+		440FD8836FD20D2C739FDF50 /* SecureStores.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = DF842A0C85C5F3700D3A63A5 /* SecureStores.swift */;
+		};
+
+		C427F6E9C117D3CEFC5041A7 /* RemoteOverlayView.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = DCF57A6B100C079497DEE142 /* RemoteOverlayView.swift */;
+		};
+
+		86D0C1FB5C29A29F01E9D76C /* VideoDisplay.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 687E306AAA27DE37EDA53730 /* VideoDisplay.swift */;
+		};
+
+		EE1AAC5C98BA049A0E054FF9 /* ViewerScreen.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = 8672CA5BCBA2ABAC65652913 /* ViewerScreen.swift */;
+		};
+
+		CF3BF8F1B4B5DD5E5C670B62 /* ViewerViewController.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = A2F2A8D7C6FCF002EB137C38 /* ViewerViewController.swift */;
+		};
+
+		F6970BEB69879CF1ADF616F0 /* Strings+Generated.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = EF8110984AE780669AB2EF06 /* Strings+Generated.swift */;
+		};
+
+		00F38189AEA2931BD51D2640 /* Strings+Generated.swift in Sources */ = {
+		isa = PBXBuildFile;
+		fileRef = EF8110984AE780669AB2EF06 /* Strings+Generated.swift */;
+		};
+
+		BD3602D7CB13CEB94EAC1383 /* silence.wav in Resources */ = {
+		isa = PBXBuildFile;
+		fileRef = B2ADE4DA6802084D01979F36 /* silence.wav */;
+		};
+
+		0191873CB14462EEE6DD623F /* NMCore.xcframework in Frameworks */ = {
+		isa = PBXBuildFile;
+		fileRef = 891AE57854C99548BFDC6881 /* NMCore.xcframework */;
+		};
+
+		32B1DDE6F24F2A5036654637 /* NemoBroadcast.appex in Embed Foundation Extensions */ = {
+		isa = PBXBuildFile;
+		fileRef = A86982E42BFF545E0D3ADDEC /* NemoBroadcast.appex */;
+		settings = {ATTRIBUTES = (RemoveHeadersOnCopy); };
+		};
+
+		C01A6FE9D62EA60084175FFD /* Info.plist */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.plist.xml;
+		path = "Info.plist";
+		sourceTree = "<group>";
+		};
+
+		D28E75D6613B9AE151E8B1F4 /* NemoDesktop.entitlements */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.plist.entitlements;
+		path = "NemoDesktop.entitlements";
+		sourceTree = "<group>";
+		};
+
+		57466CAE8212B5555AB4E82A /* Cards.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "Cards.swift";
+		sourceTree = "<group>";
+		};
+
+		1E00515A6EF2EF7F770860BC /* Dialogs.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "Dialogs.swift";
+		sourceTree = "<group>";
+		};
+
+		C523B91DD09116F852E7D10A /* NemoDesktopApp.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "NemoDesktopApp.swift";
+		sourceTree = "<group>";
+		};
+
+		3A923FCC46D7F0B0A427453E /* Pickers.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "Pickers.swift";
+		sourceTree = "<group>";
+		};
+
+		6016EBD259CEA3A7A801079D /* RootView.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "RootView.swift";
+		sourceTree = "<group>";
+		};
+
+		704310A04380FD3F83DFBC2D /* Theme.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "Theme.swift";
+		sourceTree = "<group>";
+		};
+
+		5096E5A46E641D8A722E1049 /* BroadcastClient.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "BroadcastClient.swift";
+		sourceTree = "<group>";
+		};
+
+		B0CAE664574E32B257B01CEC /* H264Encoder.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "H264Encoder.swift";
+		sourceTree = "<group>";
+		};
+
+		A3E223A231885C481866230C /* Info.plist */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.plist.xml;
+		path = "Info.plist";
+		sourceTree = "<group>";
+		};
+
+		1E8EE74F9178EBC8BA471502 /* InfoPlist.xcstrings */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.json.xcstrings;
+		path = "InfoPlist.xcstrings";
+		sourceTree = "<group>";
+		};
+
+		4B312462571DC30309931851 /* NemoBroadcast.entitlements */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.plist.entitlements;
+		path = "NemoBroadcast.entitlements";
+		sourceTree = "<group>";
+		};
+
+		398835FE23EB625A1898B22B /* SampleHandler.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "SampleHandler.swift";
+		sourceTree = "<group>";
+		};
+
+		1C399A1D7DEA13477540154C /* DeviceModel.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "DeviceModel.swift";
+		sourceTree = "<group>";
+		};
+
+		E6B7FE5641DD77A5C76D6FAE /* HostSession.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "HostSession.swift";
+		sourceTree = "<group>";
+		};
+
+		C16F7BA9DB4B6291556E3712 /* KeepAlive.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "KeepAlive.swift";
+		sourceTree = "<group>";
+		};
+
+		1531CCFE9E685DBD92BD0684 /* L10n.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "L10n.swift";
+		sourceTree = "<group>";
+		};
+
+		4962E73292570A36E2CBCE2E /* NativeCore.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "NativeCore.swift";
+		sourceTree = "<group>";
+		};
+
+		25E2147213C1B451B5B58929 /* NetworkController.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "NetworkController.swift";
+		sourceTree = "<group>";
+		};
+
+		E28AD654F3A75D7F0A096AF7 /* StatusMessages.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "StatusMessages.swift";
+		sourceTree = "<group>";
+		};
+
+		FD97CDFBB967236BAA3964D7 /* Support.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "Support.swift";
+		sourceTree = "<group>";
+		};
+
+		D2F7B73FDBEF4CFB98B34488 /* ViewerPresenter.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "ViewerPresenter.swift";
+		sourceTree = "<group>";
+		};
+
+		8A95951F9E63083A92559825 /* Assets.xcassets */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = folder.assetcatalog;
+		path = "Assets.xcassets";
+		sourceTree = "<group>";
+		};
+
+		A620D6B222E6B982CBF39CE5 /* InfoPlist.xcstrings */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.json.xcstrings;
+		path = "InfoPlist.xcstrings";
+		sourceTree = "<group>";
+		};
+
+		2C9F54AA40A7C127C31E6B4E /* Localizable.xcstrings */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = text.json.xcstrings;
+		path = "Localizable.xcstrings";
+		sourceTree = "<group>";
+		};
+
+		484B65A561EF1612CFBCC7EA /* nmdesk_art.otf */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = file.otf;
+		path = "nmdesk_art.otf";
+		sourceTree = "<group>";
+		};
+
+		27AD4E7C614AF3FC4A8CC22A /* BroadcastLink.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "BroadcastLink.swift";
+		sourceTree = "<group>";
+		};
+
+		344EAA71EBD80A996B9FDA76 /* BroadcastMessages.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "BroadcastMessages.swift";
+		sourceTree = "<group>";
+		};
+
+		5FA8E653A676F4B14ECE4256 /* ByteCoding.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "ByteCoding.swift";
+		sourceTree = "<group>";
+		};
+
+		AB611952F7B12CF6C2927B35 /* H264AnnexB.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "H264AnnexB.swift";
+		sourceTree = "<group>";
+		};
+
+		FDD606B57C4A43758DF601F8 /* DeviceNumber.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "DeviceNumber.swift";
+		sourceTree = "<group>";
+		};
+
+		21CC8503C5DCFFD868EB04FF /* FileTransferStore.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "FileTransferStore.swift";
+		sourceTree = "<group>";
+		};
+
+		C05A46EE1791D0B73B57C971 /* RecentConnectionsStore.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "RecentConnectionsStore.swift";
+		sourceTree = "<group>";
+		};
+
+		DF842A0C85C5F3700D3A63A5 /* SecureStores.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "SecureStores.swift";
+		sourceTree = "<group>";
+		};
+
+		DCF57A6B100C079497DEE142 /* RemoteOverlayView.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "RemoteOverlayView.swift";
+		sourceTree = "<group>";
+		};
+
+		687E306AAA27DE37EDA53730 /* VideoDisplay.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "VideoDisplay.swift";
+		sourceTree = "<group>";
+		};
+
+		8672CA5BCBA2ABAC65652913 /* ViewerScreen.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "ViewerScreen.swift";
+		sourceTree = "<group>";
+		};
+
+		A2F2A8D7C6FCF002EB137C38 /* ViewerViewController.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "ViewerViewController.swift";
+		sourceTree = "<group>";
+		};
+
+		EF8110984AE780669AB2EF06 /* Strings+Generated.swift */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = sourcecode.swift;
+		path = "Strings+Generated.swift";
+		sourceTree = "<group>";
+		};
+
+		B2ADE4DA6802084D01979F36 /* silence.wav */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = audio.wav;
+		path = "silence.wav";
+		sourceTree = "<group>";
+		};
+
+		891AE57854C99548BFDC6881 /* NMCore.xcframework */ = {
+		isa = PBXFileReference;
+		lastKnownFileType = wrapper.xcframework;
+		name = NMCore.xcframework;
+		path = NMCore.xcframework;
+		sourceTree = "<group>";
+		};
+
+		76797663279AB94F0F2F898C /* Nemo Desktop.app */ = {
+		isa = PBXFileReference;
+		explicitFileType = wrapper.application;
+		includeInIndex = 0;
+		path = "Nemo Desktop.app";
+		sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		A86982E42BFF545E0D3ADDEC /* NemoBroadcast.appex */ = {
+		isa = PBXFileReference;
+		explicitFileType = wrapper.app-extension;
+		includeInIndex = 0;
+		path = "NemoBroadcast.appex";
+		sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		FDE9C1B359A3BE899FBFE7D0 /* Sources */ = {
+		isa = PBXSourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = ( A78F452C458AC30CFB166D1E /* Cards.swift in Sources */, 894CC12D95EA94813B30C137 /* Dialogs.swift in Sources */, 99E5B426EE41838DC5887635 /* NemoDesktopApp.swift in Sources */, CB88FBBA7F6E142AA97BC5A5 /* Pickers.swift in Sources */, 43FD0803B4EF43AC06B94AEF /* RootView.swift in Sources */, 86EF7508835246198D510E31 /* Theme.swift in Sources */, 3AA0AD5744E3F8C1E183793A /* DeviceModel.swift in Sources */, 75394AB1905C3F30224CDB6D /* HostSession.swift in Sources */, 35E8824AFD8F5843B8936AE0 /* KeepAlive.swift in Sources */, E9F4B63B006B831A90C5700C /* L10n.swift in Sources */, 9317FE7FFBFF56AA3355CBF0 /* NativeCore.swift in Sources */, 06C80DA95D2CE84D3A7D4D40 /* NetworkController.swift in Sources */, F232D76277621B346D277418 /* StatusMessages.swift in Sources */, 95C297DEFFA49AB9A81DA2BA /* Support.swift in Sources */, 0427AFC6B69B35D942B87E11 /* ViewerPresenter.swift in Sources */, 337FEFB7B762B5105251D16C /* BroadcastLink.swift in Sources */, CA9BC4211E76053089E27FA5 /* BroadcastMessages.swift in Sources */, 26B4C533AE6D1C66DDCF7A13 /* ByteCoding.swift in Sources */, 1669303D0497B79E129FFD39 /* H264AnnexB.swift in Sources */, 605953160B6F02CE9119F163 /* DeviceNumber.swift in Sources */, 7CD5609CE55DBC6C281B3844 /* FileTransferStore.swift in Sources */, 429A3597E97C379353953DE8 /* RecentConnectionsStore.swift in Sources */, 440FD8836FD20D2C739FDF50 /* SecureStores.swift in Sources */, C427F6E9C117D3CEFC5041A7 /* RemoteOverlayView.swift in Sources */, 86D0C1FB5C29A29F01E9D76C /* VideoDisplay.swift in Sources */, EE1AAC5C98BA049A0E054FF9 /* ViewerScreen.swift in Sources */, CF3BF8F1B4B5DD5E5C670B62 /* ViewerViewController.swift in Sources */, F6970BEB69879CF1ADF616F0 /* Strings+Generated.swift in Sources */ );
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		68B4BCBCE82113A82D9D3162 /* Sources */ = {
+		isa = PBXSourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = ( 024CDDBCBBD25FEC613ECB2E /* BroadcastClient.swift in Sources */, A4D69E641ABA9F57F4791E9C /* H264Encoder.swift in Sources */, 35C0E665727B0CF26C88468B /* SampleHandler.swift in Sources */, 50F74D4801B1F122653B2BFE /* L10n.swift in Sources */, 1DBE7A1FB4379BDE2A2CC813 /* Support.swift in Sources */, A0973D90CC2302132A3DDED1 /* BroadcastLink.swift in Sources */, 75AA0E11BF2546C04A8ECC5C /* BroadcastMessages.swift in Sources */, C37BA9AD88A8C5A52EFDF620 /* ByteCoding.swift in Sources */, C578ED627F1BD9A799364A24 /* H264AnnexB.swift in Sources */, 00F38189AEA2931BD51D2640 /* Strings+Generated.swift in Sources */ );
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		1D2034D005CAFCF34441369E /* Frameworks */ = {
+		isa = PBXFrameworksBuildPhase;
+		buildActionMask = 2147483647;
+		files = ( 0191873CB14462EEE6DD623F /* NMCore.xcframework in Frameworks */ );
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		9644BDE751ADB1B34BAB4CAD /* Frameworks */ = {
+		isa = PBXFrameworksBuildPhase;
+		buildActionMask = 2147483647;
+		files = (  );
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		2021B740D87C7A4D62F3FFB3 /* Resources */ = {
+		isa = PBXResourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = ( 93B1E5FD3C8223D6497183F1 /* Assets.xcassets in Resources */, F6EA3720EABEC8A495BF86C6 /* InfoPlist.xcstrings in Resources */, BDD5A89013C48320A00F4821 /* Localizable.xcstrings in Resources */, EDF57FD4C9751A3AB60A7C7F /* nmdesk_art.otf in Resources */, BD3602D7CB13CEB94EAC1383 /* silence.wav in Resources */ );
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		432BA45CBB37200C3E9FB2B1 /* Resources */ = {
+		isa = PBXResourcesBuildPhase;
+		buildActionMask = 2147483647;
+		files = ( E029F5DF218CC242C523DA11 /* InfoPlist.xcstrings in Resources */, 00AB4896CD0F2FE407955E1D /* Localizable.xcstrings in Resources */ );
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		5F05EA343617B51FFADC9F27 /* Embed Foundation Extensions */ = {
+		isa = PBXCopyFilesBuildPhase;
+		buildActionMask = 2147483647;
+		dstPath = "";
+		dstSubfolderSpec = 13;
+		files = ( 32B1DDE6F24F2A5036654637 /* NemoBroadcast.appex in Embed Foundation Extensions */ );
+		name = "Embed Foundation Extensions";
+		runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		8BC78138D962A3694CFB1D17 /* NemoDesktop */ = {
+		isa = PBXGroup;
+		children = ( C01A6FE9D62EA60084175FFD /* Info.plist */, D28E75D6613B9AE151E8B1F4 /* NemoDesktop.entitlements */, 4B8BAEC1CED540499A2E8203, 935B073D81A8E6D5545BF3E7, EDD099B9447A75EE46E9C964, 8A591E423021CAFA25CB5DFC, 43767C988D877B9BE9182BD1, A0E510EA8EF139DA83438B4F, A623E154FF473861081B72C3 );
+		path = "NemoDesktop";
+		sourceTree = "<group>";
+		};
+
+		4B8BAEC1CED540499A2E8203 /* App */ = {
+		isa = PBXGroup;
+		children = ( 57466CAE8212B5555AB4E82A /* Cards.swift */, 1E00515A6EF2EF7F770860BC /* Dialogs.swift */, C523B91DD09116F852E7D10A /* NemoDesktopApp.swift */, 3A923FCC46D7F0B0A427453E /* Pickers.swift */, 6016EBD259CEA3A7A801079D /* RootView.swift */, 704310A04380FD3F83DFBC2D /* Theme.swift */ );
+		path = "App";
+		sourceTree = "<group>";
+		};
+
+		935B073D81A8E6D5545BF3E7 /* Broadcast */ = {
+		isa = PBXGroup;
+		children = ( 5096E5A46E641D8A722E1049 /* BroadcastClient.swift */, B0CAE664574E32B257B01CEC /* H264Encoder.swift */, A3E223A231885C481866230C /* Info.plist */, 1E8EE74F9178EBC8BA471502 /* InfoPlist.xcstrings */, 4B312462571DC30309931851 /* NemoBroadcast.entitlements */, 398835FE23EB625A1898B22B /* SampleHandler.swift */ );
+		path = "Broadcast";
+		sourceTree = "<group>";
+		};
+
+		EDD099B9447A75EE46E9C964 /* Core */ = {
+		isa = PBXGroup;
+		children = ( 1C399A1D7DEA13477540154C /* DeviceModel.swift */, E6B7FE5641DD77A5C76D6FAE /* HostSession.swift */, C16F7BA9DB4B6291556E3712 /* KeepAlive.swift */, 1531CCFE9E685DBD92BD0684 /* L10n.swift */, 4962E73292570A36E2CBCE2E /* NativeCore.swift */, 25E2147213C1B451B5B58929 /* NetworkController.swift */, E28AD654F3A75D7F0A096AF7 /* StatusMessages.swift */, FD97CDFBB967236BAA3964D7 /* Support.swift */, D2F7B73FDBEF4CFB98B34488 /* ViewerPresenter.swift */, AD596C9ED3EBE22376CB951C );
+		path = "Core";
+		sourceTree = "<group>";
+		};
+
+		8A591E423021CAFA25CB5DFC /* Resources */ = {
+		isa = PBXGroup;
+		children = ( 8A95951F9E63083A92559825 /* Assets.xcassets */, A620D6B222E6B982CBF39CE5 /* InfoPlist.xcstrings */, 2C9F54AA40A7C127C31E6B4E /* Localizable.xcstrings */, 484B65A561EF1612CFBCC7EA /* nmdesk_art.otf */, 14BB84915A128C6D077F63BD );
+		path = "Resources";
+		sourceTree = "<group>";
+		};
+
+		43767C988D877B9BE9182BD1 /* Shared */ = {
+		isa = PBXGroup;
+		children = ( 27AD4E7C614AF3FC4A8CC22A /* BroadcastLink.swift */, 344EAA71EBD80A996B9FDA76 /* BroadcastMessages.swift */, 5FA8E653A676F4B14ECE4256 /* ByteCoding.swift */, AB611952F7B12CF6C2927B35 /* H264AnnexB.swift */ );
+		path = "Shared";
+		sourceTree = "<group>";
+		};
+
+		A0E510EA8EF139DA83438B4F /* Store */ = {
+		isa = PBXGroup;
+		children = ( FDD606B57C4A43758DF601F8 /* DeviceNumber.swift */, 21CC8503C5DCFFD868EB04FF /* FileTransferStore.swift */, C05A46EE1791D0B73B57C971 /* RecentConnectionsStore.swift */, DF842A0C85C5F3700D3A63A5 /* SecureStores.swift */ );
+		path = "Store";
+		sourceTree = "<group>";
+		};
+
+		A623E154FF473861081B72C3 /* Viewer */ = {
+		isa = PBXGroup;
+		children = ( DCF57A6B100C079497DEE142 /* RemoteOverlayView.swift */, 687E306AAA27DE37EDA53730 /* VideoDisplay.swift */, 8672CA5BCBA2ABAC65652913 /* ViewerScreen.swift */, A2F2A8D7C6FCF002EB137C38 /* ViewerViewController.swift */ );
+		path = "Viewer";
+		sourceTree = "<group>";
+		};
+
+		AD596C9ED3EBE22376CB951C /* Generated */ = {
+		isa = PBXGroup;
+		children = ( EF8110984AE780669AB2EF06 /* Strings+Generated.swift */ );
+		path = "Generated";
+		sourceTree = "<group>";
+		};
+
+		14BB84915A128C6D077F63BD /* Audio */ = {
+		isa = PBXGroup;
+		children = ( B2ADE4DA6802084D01979F36 /* silence.wav */ );
+		path = "Audio";
+		sourceTree = "<group>";
+		};
+
+		1FBEDAA41ACF75D38CAFB0D7 /* main */ = {
+		isa = PBXGroup;
+		children = ( 8BC78138D962A3694CFB1D17 /* NemoDesktop */, E065F4A418436178305CB6DE /* Vendor */, BCF588A8D108FB25F2A2FDB9 /* Products */ );
+		sourceTree = "<group>";
+		};
+
+		E065F4A418436178305CB6DE /* Vendor */ = {
+		isa = PBXGroup;
+		children = ( 891AE57854C99548BFDC6881 /* NMCore.xcframework */ );
+		path = Vendor;
+		sourceTree = "<group>";
+		};
+
+		BCF588A8D108FB25F2A2FDB9 /* Products */ = {
+		isa = PBXGroup;
+		children = ( 76797663279AB94F0F2F898C /* Nemo Desktop.app */, A86982E42BFF545E0D3ADDEC /* NemoBroadcast.appex */ );
+		name = Products;
+		sourceTree = "<group>";
+		};
+
+		ADC647E359B0334875E2B6D5 /* Nemo Desktop */ = {
+		isa = PBXNativeTarget;
+		buildConfigurationList = 314C46172BD64D4FA3CCAF24 /* Nemo Desktop */;
+		buildPhases = ( FDE9C1B359A3BE899FBFE7D0 /* Sources */, 1D2034D005CAFCF34441369E /* Frameworks */, 2021B740D87C7A4D62F3FFB3 /* Resources */, 5F05EA343617B51FFADC9F27 /* Embed Foundation Extensions */ );
+		buildRules = (  );
+		dependencies = ( BFEEF412EF02D83957E763DD /* NemoBroadcast */ );
+		name = "Nemo Desktop";
+		productName = "Nemo Desktop";
+		productReference = 76797663279AB94F0F2F898C /* Nemo Desktop.app */;
+		productType = "com.apple.product-type.application";
+		};
+
+		4E7567E570E1A29BC5E33CD4 /* NemoBroadcast */ = {
+		isa = PBXNativeTarget;
+		buildConfigurationList = 08413337CED746A40BBCFD36 /* NemoBroadcast */;
+		buildPhases = ( 68B4BCBCE82113A82D9D3162 /* Sources */, 9644BDE751ADB1B34BAB4CAD /* Frameworks */, 432BA45CBB37200C3E9FB2B1 /* Resources */ );
+		buildRules = (  );
+		dependencies = (  );
+		name = "NemoBroadcast";
+		productName = "NemoBroadcast";
+		productReference = A86982E42BFF545E0D3ADDEC /* NemoBroadcast.appex */;
+		productType = "com.apple.product-type.app-extension";
+		};
+
+		BFEEF412EF02D83957E763DD /* NemoBroadcast */ = {
+		isa = PBXTargetDependency;
+		target = 4E7567E570E1A29BC5E33CD4 /* NemoBroadcast */;
+		targetProxy = 6DBF3AD94AE8E084D08F264F /* PBXContainerItemProxy */;
+		};
+
+		6DBF3AD94AE8E084D08F264F /* PBXContainerItemProxy */ = {
+		isa = PBXContainerItemProxy;
+		containerPortal = 52C84B34ED0033E3442B95FD /* Project object */;
+		proxyType = 1;
+		remoteGlobalIDString = 4E7567E570E1A29BC5E33CD4;
+		remoteInfo = "NemoBroadcast";
+		};
+
+		52C84B34ED0033E3442B95FD /* Project object */ = {
+		isa = PBXProject;
+		attributes = {
+			BuildIndependentTargetsInParallel = 1;
+			LastUpgradeCheck = 1500;
+			TargetAttributes = {
+				ADC647E359B0334875E2B6D5 /* Nemo Desktop */ = { CreatedOnToolsVersion = 15.0; };
+				4E7567E570E1A29BC5E33CD4 /* NemoBroadcast */ = { CreatedOnToolsVersion = 15.0; };
+			};
+		};
+		buildConfigurationList = BDE9F843A12A3C364A5D3361 /* XCConfigurationList */;
+		compatibilityVersion = "Xcode 14.0";
+		developmentRegion = en;
+		hasScannedForEncodings = 0;
+		knownRegions = ( en, Base, "zh-Hans", "zh-Hant", ja, ko, de, fr, es, ru, "pt-BR" );
+		mainGroup = 1FBEDAA41ACF75D38CAFB0D7;
+		productRefGroup = BCF588A8D108FB25F2A2FDB9 /* Products */;
+		projectDirPath = "";
+		projectRoot = "";
+		targets = ( ADC647E359B0334875E2B6D5 /* Nemo Desktop */, 4E7567E570E1A29BC5E33CD4 /* NemoBroadcast */ );
+		};
+
+		04E03E9BA10902F730683F33 /* Debug */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = "iphoneos";
+				SWIFT_STRICT_CONCURRENCY = "minimal";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ( "DEBUG=1", "$(inherited)" );
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+		};
+		name = Debug;
+		};
+
+		FCF72EBE14456F7A645DBD88 /* Release */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				SDKROOT = "iphoneos";
+				SWIFT_STRICT_CONCURRENCY = "minimal";
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+		};
+		name = Release;
+		};
+
+		38DE34B891B885D86B031FBC /* Debug */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "NemoDesktop/NemoDesktop.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "NemoDesktop/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks" );
+				MARKETING_VERSION = "1.1.1";
+				OTHER_LDFLAGS = ( "$(inherited)", "-framework", "Security", "-framework", "CoreFoundation", "-lresolv" );
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nmdesktop.NemoDesktop";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_INCLUDE_PATHS = ( "$(inherited)", "$(SRCROOT)/Vendor/NMCore/Headers" );
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ( "DEBUG=1", "$(inherited)" );
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+		};
+		name = Debug;
+		};
+
+		ABA90327F52E610B88F5999B /* Release */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				CODE_SIGN_ENTITLEMENTS = "NemoDesktop/NemoDesktop.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "NemoDesktop/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks" );
+				MARKETING_VERSION = "1.1.1";
+				OTHER_LDFLAGS = ( "$(inherited)", "-framework", "Security", "-framework", "CoreFoundation", "-lresolv" );
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nmdesktop.NemoDesktop";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_INCLUDE_PATHS = ( "$(inherited)", "$(SRCROOT)/Vendor/NMCore/Headers" );
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+		};
+		name = Release;
+		};
+
+		C22572E0ECB08CB8638E7334 /* Debug */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "NemoDesktop/Broadcast/NemoBroadcast.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "NemoDesktop/Broadcast/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks" );
+				MARKETING_VERSION = "1.1.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nmdesktop.NemoBroadcast";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ( "DEBUG=1", "$(inherited)" );
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+		};
+		name = Debug;
+		};
+
+		86DF439284233078C8D89BCB /* Release */ = {
+		isa = XCBuildConfiguration;
+		buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = "NemoDesktop/Broadcast/NemoBroadcast.entitlements";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = 3;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "NemoDesktop/Broadcast/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks" );
+				MARKETING_VERSION = "1.1.1";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nmdesktop.NemoBroadcast";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+		};
+		name = Release;
+		};
+
+		BDE9F843A12A3C364A5D3361 /* XCConfigurationList */ = {
+		isa = XCConfigurationList;
+		buildConfigurations = ( 04E03E9BA10902F730683F33 /* Debug */, FCF72EBE14456F7A645DBD88 /* Release */ );
+		defaultConfigurationIsVisible = 0;
+		defaultConfigurationName = "Release";
+		};
+
+		314C46172BD64D4FA3CCAF24 /* Nemo Desktop */ = {
+		isa = XCConfigurationList;
+		buildConfigurations = ( 38DE34B891B885D86B031FBC /* Debug */, ABA90327F52E610B88F5999B /* Release */ );
+		defaultConfigurationIsVisible = 0;
+		defaultConfigurationName = "Release";
+		};
+
+		08413337CED746A40BBCFD36 /* NemoBroadcast */ = {
+		isa = XCConfigurationList;
+		buildConfigurations = ( C22572E0ECB08CB8638E7334 /* Debug */, 86DF439284233078C8D89BCB /* Release */ );
+		defaultConfigurationIsVisible = 0;
+		defaultConfigurationName = "Release";
+		};
+
+	};
+	rootObject = 52C84B34ED0033E3442B95FD /* Project object */;
+}

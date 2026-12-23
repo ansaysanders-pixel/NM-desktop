@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="description" content="NM Desktop 跨平台远程控制工作台" />
+    <link rel="preload" href="./nmdesk_art.otf" as="font" type="font/otf" crossorigin />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>NM Desktop · 远程控制工作台</title>
+  </head>
+  <body>
+    <div class="ambient-field" aria-hidden="true">
+      <div class="ambient-orb orb-ice"></div>
+      <div class="ambient-orb orb-mint"></div>
+      <div class="ambient-orb orb-pearl"></div>
+    </div>
+
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#overview" data-page="overview" aria-label="NM Desktop 工作台首页">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span class="brand-wordmark">NMdesk</span>
+        </a>
+
+        <nav class="top-nav" aria-label="主导航">
+          <button class="nav-link is-active" data-page="overview" type="button">远程工作台</button>
+          <button class="nav-link" data-page="devices" type="button">最近连接</button>
+          <button class="nav-link" data-page="security" type="button">安全认证</button>
+          <button class="nav-link" data-page="settings" type="button">连接设置</button>
+        </nav>
+
+        <div class="topbar-end">
+          <span class="host-state-text" id="host-state-text">本机未开放连接</span>
+          <button class="glass-control" data-modal="ticket" type="button">连接凭据</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace-shell">
+      <div class="page-stage" id="view-root" aria-live="polite"></div>
+    </main>
+
+    <div class="modal-backdrop" id="modal-backdrop" hidden>
+      <section class="glass-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-header">
+          <h2 id="modal-title">连接说明</h2>
+          <button class="modal-close" type="button" aria-label="关闭对话框">×</button>
+        </div>
+        <p id="modal-copy"></p>
+        <div class="modal-detail" id="modal-detail" hidden></div>
+        <div class="modal-footer">
+          <button class="cta-button modal-action" type="button">完成</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

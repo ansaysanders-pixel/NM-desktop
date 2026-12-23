@@ -1,0 +1,8 @@
+framework module NMCore {
+    header "NMCore.h"
+    export *
+
+    link "Security"
+    link "CoreFoundation"
+    link "resolv"
+}

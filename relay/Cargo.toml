@@ -1,0 +1,10 @@
+[package]
+name = "nm-relay"
+version = "0.2.1"
+edition = "2021"
+publish = false
+
+[dependencies]
+anyhow = "1"
+tokio = { version = "1", features = ["full"] }
+sha2 = "0.10"

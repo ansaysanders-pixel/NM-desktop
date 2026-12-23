@@ -1,0 +1,55 @@
+key	args	zh-Hans	zh-Hant	en	ja	ko	de	fr	es	ru	pt-BR
+# Viewer status line
+viewer.syncing	prefix:String	%@正在同步画面…	%@正在同步畫面…	%@Syncing the picture…	%@画面を同期中…	%@화면을 동기화하는 중…	%@Bild wird synchronisiert…	%@Synchronisation de l'image…	%@Sincronizando la imagen…	%@Синхронизация изображения…	%@Sincronizando a imagem…
+viewer.reconnecting	prefix:String attempt:Int	%@连接中断，正在重连（%ld/3）…	%@連線中斷，正在重新連線（%ld/3）…	%@Connection lost, reconnecting (%ld/3)…	%@接続が切れました。再接続中（%ld/3）…	%@연결이 끊어졌습니다. 다시 연결하는 중(%ld/3)…	%@Verbindung unterbrochen, Verbinden wird wiederholt (%ld/3)…	%@Connexion interrompue, reconnexion (%ld/3)…	%@Conexión interrumpida, reconectando (%ld/3)…	%@Соединение потеряно, переподключение (%ld/3)…	%@Conexão interrompida, reconectando (%ld/3)…
+viewer.reconnectFailed		重连失败	重新連線失敗	Reconnection failed	再接続に失敗しました	다시 연결하지 못했습니다	Erneutes Verbinden fehlgeschlagen	Échec de la reconnexion	Error al reconectar	Переподключение не удалось	Falha na reconexão
+viewer.disconnected	prefix:String	%@远程会话已断开	%@遠端工作階段已中斷	%@Remote session disconnected	%@リモートセッションが切断されました	%@원격 세션이 끊어졌습니다	%@Fernsitzung getrennt	%@Session distante déconnectée	%@Sesión remota desconectada	%@Удалённый сеанс отключён	%@Sessão remota desconectada
+viewer.selectingPath		正在选择线路	正在選擇線路	Choosing a route	経路を選択中	경로 선택 중	Route wird gewählt	Choix de la route en cours	Eligiendo ruta	Выбор маршрута	Escolhendo a rota
+viewer.resyncing		 · 正在重新同步画面	 · 正在重新同步畫面	 · Resyncing the picture	 · 画面を再同期中	 · 화면을 다시 동기화하는 중	 · Bild wird neu synchronisiert	 · Resynchronisation de l'image	 · Resincronizando la imagen	 · Повторная синхронизация изображения	 · Ressincronizando a imagem
+viewer.statusFormat	prefix:String width:Int height:Int fps:Double path:String suffix:String	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@	%@%ld×%ld · %.1f fps · %@%@
+# Top bar
+viewer.fit		完整显示	完整顯示	Fit to screen	画面全体に合わせる	화면에 맞추기	Ganze Bild anzeigen	Vue entière	Ajustar a la pantalla	Вписать в экран	Ajustar à tela
+viewer.fill		填充画面	填滿畫面	Fill the screen	画面を引き伸ばす	화면 채우기	Bild ausfüllen	Remplir l'écran	Rellenar la pantalla	Заполнить экран	Preencher a tela
+viewer.zoomReset	scale:Double	%.1f× 复位	%.1f× 重設	%.1f× Reset	%.1f× リセット	%.1f× 재설정	%.1f× Zurücksetzen	%.1f× Réinitialiser	%.1f× Restablecer	%.1f× Сброс	%.1f× Redefinir
+viewer.disconnect		断开	中斷連線	Disconnect	切断	연결 해제	Trennen	Déconnecter	Desconectar	Отключиться	Desconectar
+viewer.tools		Nemo · 工具	Nemo · 工具	Nemo · Tools	Nemo · ツール	Nemo · 도구	Nemo · Werkzeuge	Nemo · Outils	Nemo · Herramientas	Nemo · Инструменты	Nemo · Ferramentas
+# Bottom dock
+viewer.keyboard		键盘	鍵盤	Keyboard	キーボード	키보드	Tastatur	Clavier	Teclado	Клавиатура	Teclado
+viewer.text		文字	文字	Text	テキスト	문자	Text	Texte	Texto	Текст	Texto
+viewer.mouse		鼠标	滑鼠	Mouse	マウス	마우스	Maus	Souris	Ratón	Мышь	Mouse
+viewer.rotate		翻转	旋轉	Rotate	回転	회전	Drehen	Pivotar	Rotar	Повернуть	Girar
+viewer.backspace		退格	退格	Backspace	バックスペース	백스페이스	Rücktaste	Retour arrière	Retroceso	Backspace	Backspace
+viewer.enter		回车	Enter	Enter	Enter	Enter	Enter	Entrée	Intro	Enter	Enter
+viewer.mouseHidden		已隐藏浮动鼠标，点击底部「鼠标」可重新显示	已隱藏浮動滑鼠，點按底部「滑鼠」可重新顯示	Floating mouse hidden. Tap “Mouse” at the bottom to show it again.	フローティングマウスを非表示にしました。下部の「マウス」をタップすると再び表示されます。	플로팅 마우스를 숨겼습니다. 하단의 “마우스”를 탭하면 다시 표시됩니다.	Schwebende Maus ausgeblendet. Tippe unten auf „Maus“, um sie wieder anzuzeigen.	Souris flottante masquée. Touchez « Souris » en bas pour l'afficher de nouveau.	Ratón flotante oculto. Toca «Ratón» abajo para mostrarlo de nuevo.	Плавающая мышь скрыта. Нажмите «Мышь» внизу, чтобы показать её снова.	Mouse flutuante oculto. Toque em “Mouse” na parte inferior para mostrá-lo novamente.
+# Inline text bar
+viewer.textPlaceholder		输入文字（支持中文，上方画面可拖动查看）…	輸入文字（支援中文，上方畫面可拖曳檢視）…	Type text (Chinese supported; drag the picture above to look around)…	テキストを入力（中国語対応。上の画面はドラッグして見られます）…	문자 입력(중국어 지원, 위 화면은 드래그하여 볼 수 있음)…	Text eingeben (Chinesisch möglich; das Bild oben lässt sich verschieben)…	Saisissez du texte (chinois pris en charge ; faites glisser l'image ci-dessus pour explorer)…	Escribe texto (admite chino; arrastra la imagen de arriba para mirar)…	Введите текст (поддерживается китайский; изображение выше можно двигать)…	Digite texto (chinês suportado; arraste a imagem acima para olhar)…
+viewer.send		发送	傳送	Send	送信	보내기	Senden	Envoyer	Enviar	Отправить	Enviar
+viewer.compactKeyboard		紧凑键盘	精簡鍵盤	Compact keyboard	コンパクトキーボード	간편 키보드	Kompakttastatur	Clavier compact	Teclado compacto	Компактная клавиатура	Teclado compacto
+viewer.collapse		收起	收合	Collapse	閉じる	접기	Einklappen	Réduire	Contraer	Свернуть	Recolher
+viewer.clipboardEmpty		剪贴板为空	剪貼簿是空的	Clipboard is empty	クリップボードが空です	클립보드가 비어 있음	Zwischenablage ist leer	Le presse-papiers est vide	El portapapeles está vacío	Буфер обмена пуст	A área de transferência está vazia
+viewer.clipboardSent		已发送剪贴板内容	已傳送剪貼簿內容	Clipboard contents sent	クリップボードの内容を送信しました	클립보드 내용을 보냈습니다	Zwischenablageinhalt gesendet	Contenu du presse-papiers envoyé	Contenido del portapapeles enviado	Содержимое буфера обмена отправлено	Conteúdo da área de transferência enviado
+# Compact PC keyboard
+kb.shiftOn		⇧开	⇧開	⇧ On	⇧オン	⇧ 켬	⇧ Ein	⇧ Marche	⇧ Activado	⇧ Вкл	⇧ Ligado
+kb.shift		⇧	⇧	⇧	⇧	⇧	⇧	⇧	⇧	⇧	⇧
+kb.backspace		⌫	⌫	⌫	⌫	⌫	⌫	⌫	⌫	⌫	⌫
+kb.symbols		123	123	123	123	123	123	123	123	123	123
+kb.letters		ABC	ABC	ABC	ABC	ABC	ABC	ABC	ABC	ABC	ABC
+kb.ctrl		Ctrl	Ctrl	Ctrl	Ctrl	Ctrl	Ctrl	Ctrl	Ctrl	Ctrl	Ctrl
+kb.alt		Alt	Alt	Alt	Alt	Alt	Alt	Alt	Alt	Alt	Alt
+kb.text		文字	文字	Text	テキスト	문자	Text	Texte	Texto	Текст	Texto
+kb.space		空格	空格	Space	スペース	스페이스	Leertaste	Espace	Espacio	Пробел	Espaço
+kb.enter		回车	Enter	Enter	Enter	Enter	Enter	Entrée	Intro	Enter	Enter
+kb.collapse		收起	收合	Hide	隠す	숨기기	Ausblenden	Masquer	Ocultar	Скрыть	Ocultar
+kb.esc		Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc	Esc
+kb.tab		Tab	Tab	Tab	Tab	Tab	Tab	Tab	Tab	Tab	Tab
+kb.win		Win	Win	Win	Win	Win	Win	Win	Win	Win	Win
+kb.del		Del	Del	Del	Del	Del	Del	Del	Del	Del	Del
+kb.home		Home	Home	Home	Home	Home	Home	Home	Home	Home	Home
+kb.end		End	End	End	End	End	End	End	End	End	End
+kb.copy		复制	複製	Copy	コピー	복사	Kopieren	Copier	Copiar	Копировать	Copiar
+kb.paste		粘贴	貼上	Paste	貼り付け	붙여넣기	Einfügen	Coller	Pegar	Вставить	Colar
+kb.selectAll		全选	全選	Select all	すべて選択	모두 선택	Alle auswählen	Tout sélectionner	Seleccionar todo	Выделить всё	Selecionar tudo
+kb.undo		撤销	復原	Undo	元に戻す	실행 취소	Rückgängig	Annuler	Deshacer	Отменить	Desfazer
+mouse.left		左	左	L	左	L	L	G	I	Л	E
+mouse.right		右	右	R	右	R	R	R	D	D	D
+mouse.move		移动	移動	Move	移動	이동	Bewegen	Bouger	Mover	Двигать	Mover

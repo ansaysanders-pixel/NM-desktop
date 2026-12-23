@@ -1,0 +1,10 @@
+{
+  "name": "nm-desktop",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node server.mjs"
+  }
+}

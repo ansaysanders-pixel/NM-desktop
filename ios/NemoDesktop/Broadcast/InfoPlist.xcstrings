@@ -1,0 +1,136 @@
+{
+  "sourceLanguage" : "zh-Hans",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop 屏幕共享"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop 螢幕共享"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop 画面共有"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop 화면 공유"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop Bildschirmfreigabe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop Partage d'écran"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop Difusión de pantalla"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop Демонстрация экрана"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop Compartilhamento de tela"
+          }
+        }
+      }
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop 需要访问本地网络，以便与同一局域网内的伙伴设备建立端到端加密直连。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop 需要存取區域網路，以便與同一區域網路內的夥伴裝置建立端對端加密直連。"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop needs local network access to make direct, end-to-end encrypted connections to partner devices on the same network."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop は、同じネットワーク上のパートナーデバイスとエンドツーエンド暗号化の直接接続を行うため、ローカルネットワークへのアクセスが必要です。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop은 같은 네트워크의 파트너 기기와 종단 간 암호화 직접 연결을 맺기 위해 로컬 네트워크 접근이 필요합니다."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop benötigt Zugriff auf das lokale Netzwerk, um direkte, Ende-zu-Ende-verschlüsselte Verbindungen zu Partnergeräten im selben Netzwerk aufzubauen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop a besoin d'accéder au réseau local pour établir des connexions directes chiffrées de bout en bout avec les appareils partenaires du même réseau."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop necesita acceso a la red local para crear conexiones directas cifradas de extremo a extremo con dispositivos socios de la misma red."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nemo desktop нужен доступ к локальной сети для прямых подключений к устройствам партнёров в той же сети, защищённых сквозным шифрованием."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O Nemo desktop precisa de acesso à rede local para criar conexões diretas criptografadas de ponta a ponta com dispositivos parceiros na mesma rede."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

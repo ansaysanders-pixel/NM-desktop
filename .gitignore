@@ -1,0 +1,35 @@
+# Local toolchains, caches and build intermediates
+.cargo-local/
+.toolchains/
+.toolchains-adoptium.json
+.box-agent/
+.box-agent-scratch/
+.workbuddy/
+core-net/target/
+relay/target/
+android/.gradle/
+android/**/build/
+android/local.properties
+android/gradle-build.log
+windows/native/build/
+windows/native/*.obj
+windows/native/*.pdb
+dist/
+node_modules/
+*.obj
+*.pdb
+
+# Release artifacts are produced by .github/workflows/release.yml and uploaded to GitHub Releases.
+release/
+NMdesk_0.1.0.apk.1
+audit.jsonl
+# 123 MB universal static library: rebuilt by macos/build.sh on macOS / CI.
+macos/NemoDesktopMac/Vendor/NMCore/lib/libNMCore.a
+
+# iOS: the static core xcframework is rebuilt by ios/Scripts/build-core.sh; Xcode user state is local.
+ios/Vendor/NMCore/NMCore.xcframework/
+ios/NemoDesktop.xcodeproj/xcuserdata/
+ios/NemoDesktop.xcodeproj/project.xcworkspace/xcuserdata/
+ios/**/xcuserdata/
+ios/DerivedData/
+*.xcuserstate

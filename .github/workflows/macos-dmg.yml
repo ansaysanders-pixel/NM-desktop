@@ -1,0 +1,62 @@
+name: Build macOS DMG
+
+# Builds release/Nemo desktop-1.1.1.dmg on a hosted Apple Silicon Mac.
+# No local Mac required: push this repository to GitHub, open Actions →
+# "Build macOS DMG" → Run workflow, then download the DMG artifact.
+on:
+  workflow_dispatch:
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust targets
+        run: |
+          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Build core, app and DMG
+        run: |
+          bash macos/build.sh
+
+      - name: Import Developer ID certificate (optional)
+        if: ${{ secrets.MACOS_CERTIFICATE != '' }}
+        env:
+          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
+          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
+        run: |
+          KEYCHAIN="$RUNNER_TEMP/nm-signing.keychain-db"
+          security create-keychain -p "$MACOS_CERTIFICATE_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$MACOS_CERTIFICATE_PASSWORD" "$KEYCHAIN"
+          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$MACOS_CERTIFICATE_PASSWORD" "$KEYCHAIN"
+          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" | head -1 | sed -E 's/.*"([^"]+)".*/\1/')"
+          codesign --force --deep --timestamp --options runtime \
+            --entitlements macos/NemoDesktopMac/NemoDesktopMac.entitlements \
+            --sign "$IDENTITY" "release/Nemo desktop.app"
+          rm -f "release/Nemo desktop-1.1.1.dmg"
+          hdiutil create -volname "Nemo desktop" -srcfolder "release/Nemo desktop.app" \
+            -ov -format UDZO "release/Nemo desktop-1.1.1.dmg"
+          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.1.dmg"
+
+      - name: Notarize DMG (optional)
+        if: ${{ secrets.APPLE_ID != '' }}
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          xcrun notarytool submit "release/Nemo desktop-1.1.1.dmg" \
+            --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" \
+            --wait
+          xcrun stapler staple "release/Nemo desktop-1.1.1.dmg"
+
+      - name: Upload DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nemo-desktop-macOS-dmg
+          path: release/Nemo desktop-1.1.1.dmg
+          if-no-files-found: error

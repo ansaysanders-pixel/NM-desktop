@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleExecutable</key><string>NemoDesktopMac</string>
+    <key>CFBundleIdentifier</key><string>com.nmdesktop.NemoDesktopMac</string>
+    <key>CFBundleName</key><string>Nemo desktop</string>
+    <key>CFBundleDisplayName</key><string>Nemo desktop</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.1.1</string>
+    <key>CFBundleVersion</key><string>3</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>LSUIElement</key><false/>
+    <key>NSPrincipalClass</key><string>NSApplication</string>
+    <key>NSScreenCaptureUsageDescription</key>
+    <string>NM Desktop 需要录制屏幕以共享画面或允许伙伴远程查看。</string>
+    <key>NSInputMonitoringUsageDescription</key>
+    <string>NM Desktop 需要输入监控权限以响应远控伙伴的键盘与鼠标操作。</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>NM Desktop 仅在您主动授权时执行系统操作。</string>
+</dict>
+</plist>
