@@ -1,15 +1,20 @@
-name: Build macOS DMG
+name: Build macOS DMG (Apple Silicon arm64)
 
-# Builds release/Nemo desktop-1.1.2.dmg on a hosted Apple Silicon Mac.
-# No local Mac required: push this repository to GitHub, open Actions →
-# "Build macOS DMG" → Run workflow, then download the DMG artifact.
+# Builds the native arm64 DMG on a hosted Apple Silicon Mac and attaches it to
+# the `latest` GitHub Release. No local Mac required: Actions → this workflow →
+# Run workflow.
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   dmg:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     env:
+      NM_SWIFT_ARCHES: arm64
+      NM_DMG_NAME: Nemo desktop-1.1.2-arm64.dmg
       MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
       MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
       APPLE_ID: ${{ secrets.APPLE_ID }}
@@ -19,12 +24,13 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Install Rust targets
-        run: |
-          rustup target add aarch64-apple-darwin x86_64-apple-darwin
+        run: rustup target add aarch64-apple-darwin
 
       - name: Build core, app and DMG
-        run: |
-          bash macos/build.sh
+        run: bash macos/build.sh
+
+      - name: Verify arm64 executable
+        run: lipo -info "release/Nemo desktop.app/Contents/MacOS/NemoDesktopMac"
 
       - name: Import Developer ID certificate (optional)
         if: ${{ env.MACOS_CERTIFICATE != '' }}
@@ -43,10 +49,10 @@ jobs:
           codesign --force --deep --timestamp --options runtime \
             --entitlements macos/NemoDesktopMac/NemoDesktopMac.entitlements \
             --sign "$IDENTITY" "release/Nemo desktop.app"
-          rm -f "release/Nemo desktop-1.1.2.dmg"
+          rm -f "release/Nemo desktop-1.1.2-arm64.dmg"
           hdiutil create -volname "Nemo desktop" -srcfolder "release/Nemo desktop.app" \
-            -ov -format UDZO "release/Nemo desktop-1.1.2.dmg"
-          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.2.dmg"
+            -ov -format UDZO "release/Nemo desktop-1.1.2-arm64.dmg"
+          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.2-arm64.dmg"
 
       - name: Notarize DMG (optional)
         if: ${{ env.APPLE_ID != '' }}
@@ -55,14 +61,20 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |
-          xcrun notarytool submit "release/Nemo desktop-1.1.2.dmg" \
+          xcrun notarytool submit "release/Nemo desktop-1.1.2-arm64.dmg" \
             --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" \
             --wait
-          xcrun stapler staple "release/Nemo desktop-1.1.2.dmg"
+          xcrun stapler staple "release/Nemo desktop-1.1.2-arm64.dmg"
 
-      - name: Upload DMG
+      - name: Upload DMG artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Nemo-desktop-macOS-dmg
-          path: release/Nemo desktop-1.1.2.dmg
+          name: Nemo-desktop-macOS-arm64-dmg
+          path: release/Nemo desktop-1.1.2-arm64.dmg
           if-no-files-found: error
+
+      - name: Attach DMG to latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: release/Nemo desktop-1.1.2-arm64.dmg

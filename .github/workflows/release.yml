@@ -89,57 +89,6 @@ jobs:
           name: android-apk
           path: release/NM-Desktop-Android-arm64-release.apk
 
-  macos:
-    runs-on: macos-15-intel
-    env:
-      MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-      MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-      APPLE_ID: ${{ secrets.APPLE_ID }}
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin,x86_64-apple-darwin
-      - name: Build universal core, .app and DMG
-        run: bash macos/build.sh
-      - name: Import Developer ID certificate (optional)
-        if: ${{ env.MACOS_CERTIFICATE != '' }}
-        env:
-          MACOS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE }}
-          MACOS_CERTIFICATE_PASSWORD: ${{ secrets.MACOS_CERTIFICATE_PASSWORD }}
-        run: |
-          KEYCHAIN="$RUNNER_TEMP/nm-signing.keychain-db"
-          security create-keychain -p "$MACOS_CERTIFICATE_PASSWORD" "$KEYCHAIN"
-          security set-keychain-settings -lut 21600 "$KEYCHAIN"
-          security unlock-keychain -p "$MACOS_CERTIFICATE_PASSWORD" "$KEYCHAIN"
-          echo "$MACOS_CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/cert.p12"
-          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$MACOS_CERTIFICATE_PASSWORD" -T /usr/bin/codesign
-          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$MACOS_CERTIFICATE_PASSWORD" "$KEYCHAIN"
-          IDENTITY="$(security find-identity -v -p codesigning "$KEYCHAIN" | head -1 | sed -E 's/.*"([^"]+)".*/\1/')"
-          codesign --force --deep --timestamp --options runtime \
-            --entitlements macos/NemoDesktopMac/NemoDesktopMac.entitlements \
-            --sign "$IDENTITY" "release/Nemo desktop.app"
-          rm -f "release/Nemo desktop-1.1.2.dmg"
-          hdiutil create -volname "Nemo desktop" -srcfolder "release/Nemo desktop.app" \
-            -ov -format UDZO "release/Nemo desktop-1.1.2.dmg"
-          codesign --force --timestamp --sign "$IDENTITY" "release/Nemo desktop-1.1.2.dmg"
-      - name: Notarize DMG (optional)
-        if: ${{ env.APPLE_ID != '' }}
-        env:
-          APPLE_ID: ${{ secrets.APPLE_ID }}
-          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
-        run: |
-          xcrun notarytool submit "release/Nemo desktop-1.1.2.dmg" \
-            --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_PASSWORD" --wait
-          xcrun stapler staple "release/Nemo desktop-1.1.2.dmg"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-dmg
-          path: release/Nemo desktop-1.1.2.dmg
-
   release:
     needs: [windows, android]
     runs-on: ubuntu-latest
@@ -164,7 +113,7 @@ jobs:
             ### 安装包
             - **Windows**：`NM-Desktop.exe`（单文件绿色版，Windows 10/11）、`nm-agent.exe`（无桌面守护端）、`nm-relay.exe`（自建加密盲中继）
             - **Android**：`NM-Desktop-Android-arm64-release.apk`（arm64-v8a，Android 8.0+）
-            - **macOS**：`Nemo desktop-1.1.2.dmg`（通用二进制 arm64 + x86_64，macOS 13+；macOS 构建完成后自动追加到本 Release）
+            - **macOS**：`Nemo desktop-1.1.2-arm64.dmg`（Apple Silicon arm64 原生版，macOS 13+；macOS 构建完成后自动追加到本 Release）
 
             ### 快速上手
             1. 被控端点「允许连接本机」，把连接凭据与验证码发给对方；需要对方操作本机时打开「允许对方操作本机」（持续有效，不必每次重点）。
@@ -177,20 +126,6 @@ jobs:
             dist/nm-agent.exe
             dist/nm-relay.exe
             dist/NM-Desktop-Android-arm64-release.apk
-
-  release-macos:
-    needs: [macos, release]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: macos-dmg
-          path: macos-dist
-      - name: Attach macOS DMG to latest Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          files: macos-dist/Nemo desktop-1.1.2.dmg
 
   macos-arm64:
     runs-on: macos-latest
