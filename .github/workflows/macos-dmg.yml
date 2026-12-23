@@ -4,25 +4,44 @@ name: Build macOS DMG (Apple Silicon arm64)
 # the `latest` GitHub Release. No local Mac required: Actions → this workflow →
 # Run workflow.
 on:
+  schedule:
+    # Retry automatically until the arm64 DMG has been attached to the `latest` Release.
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       runner:
-        description: 'macOS runner label (arm64: macos-latest / macos-15 / macos-14; Intel cross-compile: macos-15-intel / macos-13)'
+        description: 'macOS runner label (arm64 native: macos-latest / macos-15; Intel cross-compile arm64: macos-15-intel)'
         required: false
         default: macos-latest
         type: choice
         options:
           - macos-latest
           - macos-15
-          - macos-14
           - macos-15-intel
-          - macos-13
 
 permissions:
   contents: write
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      exists: ${{ steps.check.outputs.exists }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/${{ github.repository }}/releases/tags/latest" \
+              --jq '.assets[].name' | grep -Fxq 'Nemo desktop-1.1.2-arm64.dmg'; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
   dmg:
+    needs: check
+    if: needs.check.outputs.exists != 'true'
     runs-on: ${{ inputs.runner || 'macos-latest' }}
     env:
       NM_SWIFT_ARCHES: arm64
