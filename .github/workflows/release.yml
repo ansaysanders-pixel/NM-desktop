@@ -4,8 +4,6 @@ name: Build & Release
 # them to GitHub Releases under the stable tag `latest`.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 
 permissions:
   contents: write
@@ -126,37 +124,3 @@ jobs:
             dist/nm-agent.exe
             dist/nm-relay.exe
             dist/NM-Desktop-Android-arm64-release.apk
-
-  macos-arm64:
-    runs-on: macos-latest
-    env:
-      NM_SWIFT_ARCHES: arm64
-      NM_MACOS_CORE_TARGETS: aarch64-apple-darwin
-      NM_DMG_NAME: Nemo desktop-1.1.2-arm64.dmg
-    steps:
-      - uses: actions/checkout@v4
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: aarch64-apple-darwin
-      - name: Build Apple Silicon (arm64) core, .app and DMG
-        run: bash macos/build.sh
-      - name: Verify arm64 executable
-        run: lipo -info "release/Nemo desktop.app/Contents/MacOS/NemoDesktopMac"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: macos-arm64-dmg
-          path: release/Nemo desktop-1.1.2-arm64.dmg
-
-  release-macos-arm64:
-    needs: [macos-arm64, release]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: macos-arm64-dmg
-          path: macos-arm64-dist
-      - name: Attach macOS arm64 DMG to latest Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          files: macos-arm64-dist/Nemo desktop-1.1.2-arm64.dmg

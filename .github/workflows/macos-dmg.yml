@@ -4,9 +4,6 @@ name: Build macOS DMG (Apple Silicon arm64)
 # the `latest` GitHub Release. No local Mac required: Actions → this workflow →
 # Run workflow.
 on:
-  schedule:
-    # Retry automatically until the arm64 DMG has been attached to the `latest` Release.
-    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       runner:
