@@ -7,7 +7,7 @@ set -euo pipefail
 MACOS_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$MACOS_DIR/.." && pwd)"
 APP="$ROOT/release/Nemo desktop.app"
-DMG="$ROOT/release/Nemo desktop-1.1.2.dmg"
+DMG="$ROOT/release/${NM_DMG_NAME:-Nemo desktop-1.1.2.dmg}"
 SKIP=0
 for arg in "$@"; do
     case "$arg" in

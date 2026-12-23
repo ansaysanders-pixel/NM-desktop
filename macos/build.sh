@@ -23,13 +23,19 @@ cp "$ROOT/core-net/target/release/agent" "$ROOT/release/nm-agent-macos" 2>/dev/n
 cp "$ROOT/core-net/target/release/session" "$ROOT/release/nm-session-macos" 2>/dev/null || true
 
 cd "$MACOS_DIR"
-# Build a universal binary (Apple Silicon + Intel) from either host architecture.
-swift build -c release --arch arm64 --arch x86_64
+# Build universal (Apple Silicon + Intel) by default; override with NM_SWIFT_ARCHES="arm64".
+ARCH_FLAGS=""
+for arch in ${NM_SWIFT_ARCHES:-arm64 x86_64}; do ARCH_FLAGS="$ARCH_FLAGS --arch $arch"; done
+# shellcheck disable=SC2086
+swift build -c release $ARCH_FLAGS
+BIN="$MACOS_DIR/.build/release/NemoDesktopMac"
+[ -f "$BIN" ] || BIN="$MACOS_DIR/.build/apple/Products/Release/NemoDesktopMac"
+[ -f "$BIN" ] || { echo "Swift executable not found" >&2; exit 1; }
 
 APP="$ROOT/release/Nemo desktop.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$MACOS_DIR/.build/release/NemoDesktopMac" "$APP/Contents/MacOS/NemoDesktopMac"
+cp "$BIN" "$APP/Contents/MacOS/NemoDesktopMac"
 cp "$MACOS_DIR/NemoDesktopMac/Info.plist" "$APP/Contents/Info.plist"
 cp -R "$MACOS_DIR/NemoDesktopMac/Resources/." "$APP/Contents/Resources/"
 
